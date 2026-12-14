@@ -27,13 +27,16 @@ export function Experience({
     <section
       id={id}
       aria-labelledby={headingId}
-      className={cn("bg-white py-24 text-brand sm:py-32", className)}
+      className={cn(
+        "bg-surface py-24 text-foreground transition-colors duration-300 dark:bg-night sm:py-32",
+        className
+      )}
     >
       <Container>
         {/* Editorial Manifesto Header */}
         <Reveal>
           <div className="max-w-4xl">
-          <p className="inline-flex items-center gap-2.5 text-[12px] font-normal uppercase tracking-[0.2em] text-accent">
+          <p className="inline-flex items-center gap-2.5 text-[14px] font-semibold uppercase tracking-[0.1em] text-accent">
             <span
               aria-hidden="true"
               className="inline-block h-[1px] w-5 bg-accent"
@@ -43,17 +46,17 @@ export function Experience({
 
           <h2
             id={headingId}
-            className={cn("mt-4 font-heading font-normal", fontHeading.className)}
+            className={cn("mt-4 font-heading font-semibold", fontHeading.className)}
           >
-            <span className="block font-heading text-[2.4rem] leading-[0.99] font-normal tracking-[-0.014em] text-brand sm:text-[3.3rem] lg:text-[3.9rem]">
+            <span className="block font-heading text-[2.1rem] leading-[1.04] font-semibold tracking-[-0.028em] text-foreground sm:text-[2.9rem] lg:text-[3.4rem]">
               Del taller a
             </span>
-            <span className="mt-0.5 block font-heading text-[2.4rem] leading-[1.02] font-normal italic tracking-[-0.01em] text-accent sm:text-[3.3rem] lg:text-[3.9rem]">
+            <span className="mt-0.5 block font-heading text-[2.1rem] leading-[1.06] font-semibold tracking-[-0.028em] text-accent sm:text-[2.9rem] lg:text-[3.4rem]">
               la tienda digital.
             </span>
           </h2>
 
-          <p className="mt-6 max-w-2xl text-[16.5px] leading-[1.68] tracking-[0.01em] text-muted-foreground sm:text-[18.5px]">
+          <p className="mt-6 max-w-2xl text-[17px] leading-[1.6] font-normal text-muted-foreground">
             {EXPERIENCE_CONTENT.description}
           </p>
           </div>
@@ -61,31 +64,31 @@ export function Experience({
 
         {/* Hairline Horizontal Case Index */}
         <Reveal delay={0.08}>
-          <div className="mt-16 border-t border-brand/15">
+          <div className="mt-16 border-t border-border">
           {EXPERIENCE_CONTENT.cases.map((item, index) => (
             <article
               key={item.id}
-              className="grid gap-4 border-b border-brand/15 py-8 transition-colors hover:bg-paper/60 sm:py-10 md:grid-cols-12 md:items-baseline md:gap-8"
+              className="grid gap-4 border-b border-border py-8 transition-colors hover:bg-paper/60 dark:hover:bg-surface-card/45 sm:py-10 md:grid-cols-12 md:items-center md:gap-8"
             >
               <div className="flex items-center gap-3 md:col-span-3">
-                <span className="text-[12px] tracking-[0.14em] tabular-nums text-mist">
+                <span className="text-[13px] font-normal tracking-[0.06em] tabular-nums text-muted-foreground/75">
                   0{index + 1}
                 </span>
-                <p className="text-[12px] font-normal uppercase tracking-[0.18em] text-accent">
+                <p className="text-[14px] font-semibold uppercase tracking-[0.08em] text-accent">
                   {item.category}
                 </p>
               </div>
 
               <h3
                 className={cn(
-                  "font-heading text-[1.45rem] leading-snug font-normal tracking-[-0.008em] text-brand sm:text-[1.65rem] md:col-span-4",
+                  "font-heading text-[25px] leading-[1.22] font-semibold tracking-[-0.02em] text-foreground md:col-span-4",
                   fontHeading.className
                 )}
               >
                 {item.title}
               </h3>
 
-              <p className="text-[15.5px] leading-[1.66] tracking-[0.01em] text-muted-foreground sm:text-[16.5px] md:col-span-5">
+              <p className="text-[17px] leading-[1.6] font-normal text-muted-foreground md:col-span-5">
                 {item.description}
               </p>
             </article>
@@ -98,7 +101,7 @@ export function Experience({
           <div className="mt-16 grid items-center gap-8 border-l-[3px] border-accent pl-6 sm:pl-8 lg:grid-cols-12">
           <p
             className={cn(
-              "font-heading text-[1.55rem] leading-[1.35] font-normal italic tracking-[-0.005em] text-brand sm:text-[1.95rem] lg:col-span-8",
+              "font-heading text-[25px] leading-[1.35] font-semibold tracking-[-0.02em] text-foreground lg:col-span-8",
               fontHeading.className
             )}
           >

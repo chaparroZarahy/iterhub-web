@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   color-scheme: light;
@@ -13,12 +14,26 @@
   --paper: #f7f9fc;
   --paper-alt: #f2f6fa;
   --surface: #ffffff;
+  --surface-card: #ffffff;
   --foreground: #002060;
   --ink: #102347;
   --muted-foreground: #50627e;
   --border: rgba(0, 32, 96, 0.12);
   --border-strong: rgba(0, 32, 96, 0.28);
   --border-dark: rgba(159, 191, 191, 0.2);
+}
+
+html.dark {
+  color-scheme: dark;
+  --paper: #09193c;
+  --paper-alt: #040d24;
+  --surface: #071638;
+  --surface-card: #0c1f4a;
+  --foreground: #ffffff;
+  --ink: #e4edf9;
+  --muted-foreground: #aec2df;
+  --border: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.28);
 }
 
 @theme inline {
@@ -33,6 +48,7 @@
   --color-paper: var(--paper);
   --color-paper-alt: var(--paper-alt);
   --color-surface: var(--surface);
+  --color-surface-card: var(--surface-card);
   --color-background: var(--surface);
   --color-foreground: var(--foreground);
   --color-ink: var(--ink);
@@ -41,14 +57,14 @@
   --color-border-strong: var(--border-strong);
   --color-border-dark: var(--border-dark);
 
-  --font-heading: var(--font-forum), "Forum", serif;
-  --font-display: var(--font-forum), "Forum", serif;
-  --font-serif: var(--font-forum), "Forum", serif;
-  --font-sans: var(--font-forum), "Forum", serif;
-  --font-button: var(--font-forum), "Forum", serif;
-  --font-mono: var(--font-forum), "Forum", serif;
-  --default-font-family: var(--font-forum), "Forum", serif;
-  --default-mono-font-family: var(--font-forum), "Forum", serif;
+  --font-heading: var(--font-bricolage), "Bricolage Grotesque", sans-serif;
+  --font-display: var(--font-bricolage), "Bricolage Grotesque", sans-serif;
+  --font-serif: var(--font-bricolage), "Bricolage Grotesque", sans-serif;
+  --font-sans: var(--font-bricolage), "Bricolage Grotesque", sans-serif;
+  --font-button: var(--font-bricolage), "Bricolage Grotesque", sans-serif;
+  --font-mono: var(--font-bricolage), "Bricolage Grotesque", sans-serif;
+  --default-font-family: var(--font-bricolage), "Bricolage Grotesque", sans-serif;
+  --default-mono-font-family: var(--font-bricolage), "Bricolage Grotesque", sans-serif;
 }
 
 html {
@@ -68,7 +84,8 @@ section[id] {
 
 html,
 body {
-  font-family: var(--font-forum), "Forum", serif;
+  font-family: var(--font-bricolage), "Bricolage Grotesque", sans-serif;
+  font-style: normal;
 }
 
 body {
@@ -91,10 +108,11 @@ h2,
 h3,
 h1 *,
 h2 *,
-h3 * {
-  font-family: var(--font-forum), "Forum", serif;
-  font-weight: 400;
-  font-synthesis-style: auto;
+h3 *,
+em,
+i {
+  font-family: var(--font-bricolage), "Bricolage Grotesque", sans-serif;
+  font-style: normal;
 }
 
 ::selection {

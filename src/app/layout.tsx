@@ -1,28 +1,37 @@
 import type { Metadata, Viewport } from "next";
 import { Footer, Navbar } from "@/components/layout";
 import { MotionProvider } from "@/components/providers/MotionProvider";
+import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { siteConfig } from "@/config/site";
-import { fontForum, fontVariables } from "@/lib/fonts";
+import { fontPrimary, fontVariables } from "@/lib/fonts";
 import { baseMetadata, baseViewport } from "@/lib/metadata";
 import "./globals.css";
 
 export const metadata: Metadata = baseMetadata;
 export const viewport: Viewport = baseViewport;
 
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem("ubuntec-theme");if(t==="dark"){document.documentElement.classList.add("dark");document.documentElement.style.colorScheme="dark";}else{document.documentElement.classList.remove("dark");document.documentElement.style.colorScheme="light";}}catch(e){}})();`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang={siteConfig.language}
-      className={`${fontVariables} ${fontForum.className} h-full antialiased`}
+      suppressHydrationWarning
+      className={`${fontVariables} ${fontPrimary.className} h-full antialiased`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body
-        className={`${fontForum.className} min-h-full flex flex-col bg-background text-foreground font-sans`}
+        className={`${fontPrimary.className} min-h-full flex flex-col bg-background text-foreground font-sans transition-colors duration-300`}
       >
-        <MotionProvider>
-          <Navbar />
-          {children}
-          <Footer />
-        </MotionProvider>
+        <ThemeProvider>
+          <MotionProvider>
+            <Navbar />
+            {children}
+            <Footer />
+          </MotionProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

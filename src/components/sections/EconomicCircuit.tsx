@@ -298,14 +298,17 @@ export function EconomicCircuit({
     <section
       id={id}
       aria-labelledby={headingId}
-      className={cn("bg-navy py-24 text-white sm:py-32", className)}
+      className={cn(
+        "bg-paper py-24 text-foreground transition-colors duration-300 dark:bg-navy sm:py-32",
+        className
+      )}
     >
       <Container>
         {/* Asymmetric Monumental Header */}
         <Reveal>
           <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <p className="inline-flex items-center gap-2.5 text-[12px] font-normal uppercase tracking-[0.2em] text-accent-soft">
+            <p className="inline-flex items-center gap-2.5 text-[14px] font-semibold uppercase tracking-[0.1em] text-accent">
               <span
                 aria-hidden="true"
                 className="inline-block h-[1px] w-5 bg-accent"
@@ -315,73 +318,26 @@ export function EconomicCircuit({
 
             <h2
               id={headingId}
-              className={cn("mt-4 font-heading font-normal", fontHeading.className)}
+              className={cn("mt-4 font-heading font-semibold", fontHeading.className)}
             >
-              <span className="block font-heading text-[2.4rem] leading-[0.99] font-normal tracking-[-0.014em] text-white sm:text-[3.15rem] lg:text-[3.75rem]">
+              <span className="block font-heading text-[2.1rem] leading-[1.04] font-semibold tracking-[-0.028em] text-foreground sm:text-[2.75rem] lg:text-[3.25rem]">
                 Una compra financiada
               </span>
-              <span className="mt-0.5 block font-heading text-[2.4rem] leading-[1.02] font-normal italic tracking-[-0.01em] text-[#ff621c] sm:text-[3.15rem] lg:text-[3.75rem]">
+              <span className="mt-0.5 block font-heading text-[2.1rem] leading-[1.06] font-semibold tracking-[-0.028em] text-accent sm:text-[2.75rem] lg:text-[3.25rem]">
                 dentro del ecosistema.
               </span>
             </h2>
           </div>
 
-          <p className="max-w-md text-[16.5px] leading-[1.68] tracking-[0.01em] text-[#c6d6ee] lg:col-span-5 lg:justify-self-end lg:pb-1 sm:text-[18px]">
+          <p className="max-w-md text-[17px] leading-[1.6] font-normal text-muted-foreground lg:col-span-5 lg:justify-self-end lg:pb-1">
             {CIRCUIT_CONTENT.description}
           </p>
           </div>
         </Reveal>
 
-        {/* Connected Horizontal 5-Step Pipeline */}
+        {/* Unified Interactive Stage: Animated Flow Canvas + Editorial Journey Panel */}
         <Reveal delay={0.1}>
-          <div
-            role="group"
-            aria-label="Pasos de la compra"
-            className="mt-14 grid grid-cols-2 gap-3 sm:grid-cols-5"
-          >
-          {CIRCUIT_CONTENT.steps.map((step, index) => {
-            const isSelected = index === stepIndex;
-            return (
-              <button
-                key={step.id}
-                type="button"
-                aria-pressed={isSelected}
-                onClick={() => handleSelectStep(index)}
-                className={cn(
-                  "group flex cursor-pointer flex-col justify-between border p-4 text-left transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
-                  isSelected
-                    ? "border-accent bg-brand/90 text-white"
-                    : "border-mist/20 bg-white/[0.03] text-white/75 hover:border-mist/45 hover:bg-white/[0.06] hover:text-white"
-                )}
-              >
-                <div className="flex items-center justify-between">
-                  <span
-                    className={cn(
-                      "text-[12px] tracking-[0.14em] tabular-nums",
-                      isSelected ? "text-accent-soft" : "text-mist"
-                    )}
-                  >
-                    0{index + 1}
-                  </span>
-                  <span
-                    className={cn(
-                      isSelected ? "text-accent-soft" : "text-mist/70"
-                    )}
-                  >
-                    <StepIcon kind={step.iconKind} />
-                  </span>
-                </div>
-
-                <span className="mt-4 block text-[13.5px] font-normal uppercase tracking-[0.11em]">
-                  {step.shortLabel}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Unified Interactive Stage: Animated Flow Canvas + Editorial White Journey Panel */}
-        <div className="mt-5 grid overflow-hidden border border-mist/20 lg:grid-cols-12">
+          <div className="mt-14 grid overflow-hidden border border-border shadow-[0_24px_60px_-34px_rgba(0,32,96,0.2)] transition-colors duration-300 dark:shadow-[0_28px_70px_-34px_rgba(0,0,0,0.6)] lg:grid-cols-12">
           <div
             aria-label="Participantes de la compra"
             className="relative min-h-[340px] bg-[#09193c] sm:min-h-[380px] lg:col-span-7"
@@ -408,10 +364,10 @@ export function EconomicCircuit({
                       : "border-mist/30 bg-navy/95 text-white/85"
                   )}
                 >
-                  <strong className="text-[12.5px] leading-tight font-normal uppercase tracking-[0.1em] sm:text-[13px]">
+                  <strong className="text-[11.5px] leading-tight font-semibold uppercase tracking-[0.06em] sm:text-[12px]">
                     {node.label}
                   </strong>
-                  <small className="mt-0.5 text-[11.5px] leading-tight tracking-[0.02em] text-mist-soft">
+                  <small className="mt-0.5 text-[10.5px] leading-tight font-normal text-mist-soft">
                     {node.role}
                   </small>
                 </div>
@@ -419,19 +375,19 @@ export function EconomicCircuit({
             })}
 
             <div className="pointer-events-none absolute left-1/2 top-1/2 z-10 w-36 -translate-x-1/2 -translate-y-1/2 text-center">
-              <strong className="block text-[16px] font-normal uppercase tracking-[0.18em] text-white sm:text-[17px]">
+              <strong className="block text-[14.5px] font-semibold uppercase tracking-[0.14em] text-white sm:text-[15.5px]">
                 {CIRCUIT_CONTENT.coreTitle}
               </strong>
-              <small className="mt-1 block text-[11px] uppercase tracking-[0.18em] text-mist">
+              <small className="mt-1 block text-[10px] font-medium uppercase tracking-[0.15em] text-mist">
                 {CIRCUIT_CONTENT.coreSubtitle}
               </small>
             </div>
           </div>
 
-          {/* Crisp White Editorial Detail Panel */}
-          <div className="flex flex-col justify-between bg-white p-7 text-brand sm:p-9 lg:col-span-5">
+          {/* Editorial Detail Panel */}
+          <div className="flex flex-col justify-between bg-surface-card p-7 text-foreground transition-colors duration-300 sm:p-9 lg:col-span-5">
             <div>
-              <p className="text-[11.5px] font-normal uppercase tracking-[0.2em] tabular-nums text-accent">
+              <p className="text-[14px] font-semibold uppercase tracking-[0.08em] tabular-nums text-accent">
                 Paso 0{stepIndex + 1} de 0{CIRCUIT_CONTENT.steps.length} ·
                 Demostración
               </p>
@@ -446,33 +402,33 @@ export function EconomicCircuit({
                 >
                   <h3
                     className={cn(
-                      "mt-3 font-heading text-[1.7rem] leading-[1.12] font-normal tracking-[-0.01em] text-brand sm:text-[1.9rem]",
+                      "mt-3 font-heading text-[25px] leading-[1.22] font-semibold tracking-[-0.02em] text-foreground",
                       fontHeading.className
                     )}
                   >
                     {currentStep.title}
                   </h3>
 
-                  <p className="mt-3 min-h-[4rem] text-[15.5px] leading-[1.64] tracking-[0.01em] text-muted-foreground">
+                  <p className="mt-3 min-h-[4rem] text-[17px] leading-[1.6] font-normal text-muted-foreground">
                     {currentStep.description}
                   </p>
 
-                  <div className="my-6 border-y border-brand/12 bg-paper px-4 py-4">
+                  <div className="my-6 border-y border-border bg-paper px-4 py-4 transition-colors duration-300">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-2 text-[13px] font-normal uppercase tracking-[0.1em] text-brand">
+                      <span className="inline-flex items-center gap-2 text-[12.5px] font-semibold uppercase tracking-[0.06em] text-foreground">
                         <span className="text-accent">
                           <StepIcon kind={currentStep.iconKind} />
                         </span>
                         <span>{currentStep.area}</span>
                       </span>
-                      <span className="text-[11px] font-normal uppercase tracking-[0.16em] text-brand">
+                      <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-foreground">
                         {currentStep.badge}
                       </span>
                     </div>
-                    <div className="mt-2.5 flex items-baseline justify-between gap-2 text-[13.5px] tracking-[0.01em] text-muted-foreground">
+                    <div className="mt-2.5 flex items-baseline justify-between gap-2 text-[13px] font-normal text-muted-foreground">
                       <span>{currentStep.detail}</span>
                       {currentStep.value ? (
-                        <strong className="shrink-0 text-[15.5px] font-normal tracking-[0.03em] tabular-nums text-brand">
+                        <strong className="shrink-0 text-[14.5px] font-semibold tracking-[-0.01em] tabular-nums text-foreground">
                           {currentStep.value}
                         </strong>
                       ) : null}
@@ -529,7 +485,7 @@ export function EconomicCircuit({
         </div>
 
         {/* Clean editorial legend */}
-        <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/10 pt-5 text-[13.5px] tracking-[0.015em] text-mist-soft">
+        <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-border pt-5 text-[12.5px] font-normal text-muted-foreground">
           <span className="inline-flex items-center gap-2">
             <span
               aria-hidden="true"
@@ -544,7 +500,91 @@ export function EconomicCircuit({
             />
             <span>{CIRCUIT_CONTENT.legendOperation}</span>
           </span>
-          <span className="text-white/55">{CIRCUIT_CONTENT.disclaimer}</span>
+          <span className="text-muted-foreground/80">{CIRCUIT_CONTENT.disclaimer}</span>
+        </div>
+
+        {/* Minimalist Horizontal 5-Stage Progress Indicator (Section Closing) */}
+        <div
+          role="group"
+          aria-label="Pasos de la compra"
+          className="relative mt-10 pt-4 sm:mt-12"
+        >
+          {/* Continuous horizontal track + animated active progress line */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute left-[10%] right-[10%] top-[23px] h-[1px] bg-brand/18 dark:bg-white/15"
+          >
+            <div
+              className="h-full bg-accent transition-all duration-300 ease-out"
+              style={{
+                width: `${(stepIndex / (CIRCUIT_CONTENT.steps.length - 1)) * 100}%`,
+              }}
+            />
+          </div>
+
+          <div className="grid grid-cols-5 gap-1.5 sm:gap-4">
+            {CIRCUIT_CONTENT.steps.map((step, index) => {
+              const isSelected = index === stepIndex;
+              const isCompleted = index < stepIndex;
+
+              return (
+                <button
+                  key={step.id}
+                  type="button"
+                  aria-pressed={isSelected}
+                  onClick={() => handleSelectStep(index)}
+                  className="group relative flex cursor-pointer flex-col items-center text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-paper dark:focus-visible:ring-offset-navy"
+                >
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      "relative z-10 flex h-4 w-4 items-center justify-center rounded-full border transition-all duration-200",
+                      isSelected
+                        ? "scale-110 border-accent bg-accent shadow-[0_0_0_4px_rgba(255,81,0,0.2)]"
+                        : isCompleted
+                          ? "border-accent bg-accent"
+                          : "border-brand/35 bg-paper group-hover:border-accent dark:border-white/35 dark:bg-navy dark:group-hover:border-accent-soft"
+                    )}
+                  >
+                    <span
+                      className={cn(
+                        "h-1.5 w-1.5 rounded-full transition-colors",
+                        isSelected || isCompleted
+                          ? "bg-white"
+                          : "bg-brand/35 group-hover:bg-accent dark:bg-white/40 dark:group-hover:bg-accent-soft"
+                      )}
+                    />
+                  </span>
+
+                  <span
+                    className={cn(
+                      "mt-3.5 block text-[13px] font-normal tracking-[0.06em] tabular-nums transition-colors",
+                      isSelected
+                        ? "text-accent"
+                        : isCompleted
+                          ? "text-foreground/75"
+                          : "text-muted-foreground/75 group-hover:text-foreground"
+                    )}
+                  >
+                    0{index + 1}
+                  </span>
+
+                  <span
+                    className={cn(
+                      "mt-1 block max-w-[14ch] px-0.5 text-[10px] leading-snug font-semibold uppercase tracking-[0.02em] transition-colors sm:text-[14px] sm:tracking-[0.08em]",
+                      isSelected
+                        ? "text-foreground"
+                        : isCompleted
+                          ? "text-foreground/80 group-hover:text-foreground"
+                          : "text-muted-foreground group-hover:text-foreground"
+                    )}
+                  >
+                    {step.shortLabel}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
         </div>
         </Reveal>
 

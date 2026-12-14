@@ -15,15 +15,15 @@ const variantClasses: Record<ButtonVariant, string> = {
   outline:
     "border border-white/35 bg-transparent text-white hover:border-white/75 hover:bg-white/[0.08]",
   outlineLight:
-    "border border-brand/28 bg-transparent text-brand hover:border-brand hover:bg-brand/[0.05]",
+    "border border-brand/28 bg-transparent text-brand hover:border-brand hover:bg-brand/[0.05] dark:border-white/32 dark:text-white dark:hover:border-white/75 dark:hover:bg-white/[0.08]",
   ghost:
-    "border border-transparent bg-transparent text-brand hover:bg-brand/[0.06]",
+    "border border-transparent bg-transparent text-brand hover:bg-brand/[0.06] dark:text-white dark:hover:bg-white/[0.08]",
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
-  sm: "h-9 px-4 text-[13.5px] tracking-[0.03em]",
-  md: "h-10 px-4.5 text-[14.5px] tracking-[0.03em]",
-  lg: "h-[43px] px-5 text-[15px] tracking-[0.03em]",
+  sm: "h-9 px-3.5 text-[12.5px] tracking-[0.01em]",
+  md: "h-10 px-4.5 text-[13.5px] tracking-[0.01em]",
+  lg: "h-[42px] px-5 text-[14px] tracking-[0.01em]",
 };
 
 interface ButtonBaseProps {
@@ -61,7 +61,7 @@ export function Button({
   ...props
 }: ButtonProps) {
   const classes = cn(
-    "group inline-flex cursor-pointer items-center justify-center gap-2 rounded-[8px] font-button font-normal leading-none transition-all duration-200 ease-out hover:-translate-y-[1.5px] active:translate-y-0",
+    "group inline-flex cursor-pointer items-center justify-center gap-2 rounded-[8px] font-button font-semibold leading-none transition-all duration-200 ease-out hover:-translate-y-[1.5px] active:translate-y-0",
     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-navy",
     "disabled:pointer-events-none disabled:opacity-50",
     variantClasses[variant],

@@ -1,10 +1,11 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, Play, X } from "lucide-react";
+import { Menu, Moon, Play, Sun, X } from "lucide-react";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useState } from "react";
+import { useTheme } from "@/components/providers/ThemeProvider";
 import { Button, Container } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { CIRCUIT_DEMO_EVENT, NAV_ITEMS, SECTION_IDS } from "@/lib/constants";
@@ -21,6 +22,8 @@ export function Navbar({ items = NAV_ITEMS, className }: NavbarProps) {
   const [activeSection, setActiveSection] = useState<SectionId>(
     SECTION_IDS.inicio
   );
+  const { theme, mounted, toggleTheme } = useTheme();
+  const isDark = mounted && theme === "dark";
   const pathname = usePathname();
   const mobileNavId = useId();
   const isOnSinglePage = pathname === "/" || pathname === "/home";
@@ -104,8 +107,8 @@ export function Navbar({ items = NAV_ITEMS, className }: NavbarProps) {
       className={cn(
         "fixed inset-x-0 top-0 z-40 transition-all duration-300",
         isScrolled || mobileMenuOpen
-          ? "border-b border-mist/15 bg-navy/92 backdrop-blur-xl"
-          : "border-b border-transparent bg-gradient-to-b from-navy/85 via-navy/35 to-transparent",
+          ? "border-b border-mist/15 bg-navy/92 backdrop-blur-xl dark:border-white/10 dark:bg-night/94"
+          : "border-b border-transparent bg-gradient-to-b from-navy/85 via-navy/35 to-transparent dark:from-night/90 dark:via-night/45",
         className
       )}
     >
@@ -143,7 +146,7 @@ export function Navbar({ items = NAV_ITEMS, className }: NavbarProps) {
                     href={resolveAnchorHref(item.href)}
                     aria-current={isActive ? "location" : undefined}
                     className={cn(
-                      "group relative whitespace-nowrap py-1.5 text-[12.5px] font-normal uppercase tracking-[0.11em] transition-colors duration-200",
+                      "group relative whitespace-nowrap py-1.5 text-[11.5px] font-medium uppercase tracking-[0.09em] transition-colors duration-200",
                       isActive
                         ? "text-white"
                         : "text-white/78 hover:text-white"
@@ -164,36 +167,88 @@ export function Navbar({ items = NAV_ITEMS, className }: NavbarProps) {
               })}
             </nav>
 
-            <Button
-              href={resolveAnchorHref(`#${SECTION_IDS.circuito}`)}
-              variant="primary"
-              size="sm"
-              onClick={handleLaunchDemo}
-              leftIcon={
-                <Play
-                  strokeWidth={1.85}
-                  className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
-                />
-              }
-            >
-              Ver demo
-            </Button>
+            <div className="flex items-center gap-2.5">
+              <button
+                type="button"
+                onClick={toggleTheme}
+                aria-label={
+                  isDark ? "Cambiar a modo claro" : "Cambiar a modo oscuro"
+                }
+                title={isDark ? "Modo claro" : "Modo oscuro"}
+                className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-[8px] border border-white/25 bg-transparent text-white/85 transition-all duration-200 hover:-translate-y-[1.5px] hover:border-white/65 hover:bg-white/[0.08] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              >
+                {isDark ? (
+                  <Sun
+                    strokeWidth={1.85}
+                    className="h-4 w-4 text-accent-soft"
+                    aria-hidden="true"
+                  />
+                ) : (
+                  <Moon
+                    strokeWidth={1.85}
+                    className="h-4 w-4"
+                    aria-hidden="true"
+                  />
+                )}
+              </button>
+
+              <Button
+                href={resolveAnchorHref(`#${SECTION_IDS.circuito}`)}
+                variant="primary"
+                size="sm"
+                onClick={handleLaunchDemo}
+                leftIcon={
+                  <Play
+                    strokeWidth={1.85}
+                    className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+                  />
+                }
+              >
+                Ver demo
+              </Button>
+            </div>
           </div>
 
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen((prev) => !prev)}
-            aria-expanded={mobileMenuOpen}
-            aria-controls={mobileNavId}
-            aria-label={mobileMenuOpen ? "Cerrar menú" : "Abrir menú"}
-            className="inline-flex h-9.5 w-9.5 cursor-pointer items-center justify-center rounded-[8px] border border-white/30 bg-transparent text-white transition-all duration-200 hover:-translate-y-[1.5px] hover:border-white/70 hover:bg-white/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent xl:hidden"
-          >
-            {mobileMenuOpen ? (
-              <X className="h-5 w-5" aria-hidden="true" />
-            ) : (
-              <Menu className="h-5 w-5" aria-hidden="true" />
-            )}
-          </button>
+          <div className="flex items-center gap-2 xl:hidden">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={
+                isDark ? "Cambiar a modo claro" : "Cambiar a modo oscuro"
+              }
+              title={isDark ? "Modo claro" : "Modo oscuro"}
+              className="inline-flex h-9.5 w-9.5 cursor-pointer items-center justify-center rounded-[8px] border border-white/30 bg-transparent text-white/90 transition-all duration-200 hover:-translate-y-[1.5px] hover:border-white/70 hover:bg-white/[0.08] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              {isDark ? (
+                <Sun
+                  strokeWidth={1.85}
+                  className="h-4 w-4 text-accent-soft"
+                  aria-hidden="true"
+                />
+              ) : (
+                <Moon
+                  strokeWidth={1.85}
+                  className="h-4 w-4"
+                  aria-hidden="true"
+                />
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-expanded={mobileMenuOpen}
+              aria-controls={mobileNavId}
+              aria-label={mobileMenuOpen ? "Cerrar menú" : "Abrir menú"}
+              className="inline-flex h-9.5 w-9.5 cursor-pointer items-center justify-center rounded-[8px] border border-white/30 bg-transparent text-white transition-all duration-200 hover:-translate-y-[1.5px] hover:border-white/70 hover:bg-white/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              {mobileMenuOpen ? (
+                <X className="h-5 w-5" aria-hidden="true" />
+              ) : (
+                <Menu className="h-5 w-5" aria-hidden="true" />
+              )}
+            </button>
+          </div>
         </div>
       </Container>
 
@@ -219,7 +274,7 @@ export function Navbar({ items = NAV_ITEMS, className }: NavbarProps) {
                         onClick={closeMobileMenu}
                         aria-current={isActive ? "location" : undefined}
                         className={cn(
-                          "flex items-center justify-between py-3.5 text-[13.5px] font-normal uppercase tracking-[0.12em] transition-colors",
+                          "flex items-center justify-between py-3.5 text-[12.5px] font-medium uppercase tracking-[0.1em] transition-colors",
                           isActive
                             ? "text-accent-soft"
                             : "text-white/85 hover:text-white"

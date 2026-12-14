@@ -36,7 +36,7 @@ export function Hero({ id = SECTION_IDS.inicio, className }: HeroProps) {
       id={id}
       aria-labelledby={headingId}
       className={cn(
-        "relative flex min-h-svh flex-col justify-between overflow-hidden bg-navy pt-20 text-white",
+        "relative flex min-h-svh flex-col justify-between overflow-hidden bg-navy pt-20 text-white transition-colors duration-300 dark:bg-night",
         className
       )}
     >
@@ -82,7 +82,7 @@ export function Hero({ id = SECTION_IDS.inicio, className }: HeroProps) {
         <div className="max-w-2xl">
           <motion.p
             {...fadeUp(0.05)}
-            className="flex flex-wrap items-center gap-2.5 text-[12.5px] font-normal uppercase tracking-[0.18em] text-mist-soft"
+            className="flex flex-wrap items-center gap-2.5 text-[14px] font-semibold uppercase tracking-[0.1em] text-mist-soft"
           >
             <span
               aria-hidden="true"
@@ -98,25 +98,25 @@ export function Hero({ id = SECTION_IDS.inicio, className }: HeroProps) {
           <h1
             id={headingId}
             className={cn(
-              "mt-6 font-heading font-normal",
+              "mt-6 font-heading font-bold",
               fontHeading.className
             )}
           >
             <motion.span
               {...fadeUp(0.14)}
-              className="block text-[3rem] leading-[0.95] font-normal tracking-[-0.015em] text-white sm:text-[4.25rem] lg:text-[5.2rem]"
+              className="block text-[2.65rem] leading-[0.98] font-bold tracking-[-0.032em] text-white sm:text-[3.75rem] lg:text-[4.55rem]"
             >
               IA, comercio
             </motion.span>
             <motion.span
               {...fadeUp(0.2)}
-              className="block text-[3rem] leading-[0.95] font-normal tracking-[-0.015em] text-white sm:text-[4.25rem] lg:text-[5.2rem]"
+              className="block text-[2.65rem] leading-[0.98] font-bold tracking-[-0.032em] text-white sm:text-[3.75rem] lg:text-[4.55rem]"
             >
               y financiación
             </motion.span>
             <motion.span
               {...fadeUp(0.26)}
-              className="block text-[3rem] leading-[0.99] font-normal italic tracking-[-0.01em] text-[#ff621c] sm:text-[4.25rem] lg:text-[5.2rem]"
+              className="block text-[2.65rem] leading-[1.02] font-bold tracking-[-0.032em] text-[#ff621c] sm:text-[3.75rem] lg:text-[4.55rem]"
             >
               conectados.
             </motion.span>
@@ -124,7 +124,7 @@ export function Hero({ id = SECTION_IDS.inicio, className }: HeroProps) {
 
           <motion.p
             {...fadeUp(0.32)}
-            className="mt-7 max-w-[34rem] text-[16.5px] leading-[1.68] tracking-[0.01em] text-[#d2ddef] sm:text-[18.5px]"
+            className="mt-7 max-w-[34rem] text-[17px] leading-[1.6] font-normal text-[#d2ddef]"
           >
             {HERO_CONTENT.description}
           </motion.p>
@@ -173,7 +173,7 @@ export function Hero({ id = SECTION_IDS.inicio, className }: HeroProps) {
           transition={{ duration: 0.7, delay: 0.56, ease: EASE_OUT }}
           className="flex items-center justify-between gap-4 border-t border-white/10 pt-5"
         >
-          <p className="hidden items-center gap-3 text-[12px] font-normal uppercase tracking-[0.2em] text-white/70 sm:flex">
+          <p className="hidden items-center gap-3 text-[11px] font-medium uppercase tracking-[0.16em] text-white/70 sm:flex">
             {HERO_CONTENT.models.map((model, index) => (
               <Fragment key={model}>
                 {index > 0 ? (
@@ -193,7 +193,7 @@ export function Hero({ id = SECTION_IDS.inicio, className }: HeroProps) {
 
           <a
             href={`#${SECTION_IDS.modelos}`}
-            className="group ml-auto inline-flex items-center gap-2 text-[12px] font-normal uppercase tracking-[0.18em] text-white/80 transition-colors hover:text-accent-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="group ml-auto inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.14em] text-white/80 transition-colors hover:text-accent-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             <span>Desliza para explorar</span>
             <ArrowDown
