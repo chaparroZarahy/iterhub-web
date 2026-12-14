@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --brand: #002060;
+  --navy: #071638;
+  --night: #040d24;
+  --accent: #ff5100;
+  --accent-hover: #e24800;
+  --accent-soft: #ff8247;
+  --mist: #9fbfbf;
+  --mist-soft: #d5e4e4;
+  --paper: #f7f9fc;
+  --paper-alt: #f2f6fa;
+  --surface: #ffffff;
+  --foreground: #002060;
+  --ink: #102347;
+  --muted-foreground: #50627e;
+  --border: rgba(0, 32, 96, 0.12);
+  --border-strong: rgba(0, 32, 96, 0.28);
+  --border-dark: rgba(159, 191, 191, 0.2);
+}
+
+@theme inline {
+  --color-brand: var(--brand);
+  --color-navy: var(--navy);
+  --color-night: var(--night);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-mist: var(--mist);
+  --color-mist-soft: var(--mist-soft);
+  --color-paper: var(--paper);
+  --color-paper-alt: var(--paper-alt);
+  --color-surface: var(--surface);
+  --color-background: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-ink: var(--ink);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-border-dark: var(--border-dark);
+
+  --font-heading: var(--font-forum), Georgia, "Times New Roman", serif;
+  --font-display: var(--font-forum), Georgia, "Times New Roman", serif;
+  --font-serif: var(--font-forum), Georgia, "Times New Roman", serif;
+  --font-sans: "Avenir Next", Avenir, var(--font-manrope), "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--navy);
+}
+
+section[id] {
+  scroll-margin-top: 5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--surface);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+h1,
+h2 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-synthesis-style: auto;
+}
+
+::selection {
+  background-color: var(--accent);
+  color: #ffffff;
+}
