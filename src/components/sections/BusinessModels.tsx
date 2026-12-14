@@ -29,24 +29,28 @@ export function BusinessModels({
         <Reveal>
           <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-accent">
-              {BUSINESS_MODELS_CONTENT.eyebrow}
+            <p className="inline-flex items-center gap-2.5 text-[12px] font-normal uppercase tracking-[0.2em] text-accent">
+              <span
+                aria-hidden="true"
+                className="inline-block h-[1px] w-5 bg-accent"
+              />
+              <span>{BUSINESS_MODELS_CONTENT.eyebrow}</span>
             </p>
 
             <h2
               id={headingId}
               className={cn("mt-4 font-heading font-normal", fontHeading.className)}
             >
-              <span className="block font-heading text-[2.3rem] leading-[1.0] font-normal tracking-[-0.012em] text-brand sm:text-[3rem] lg:text-[3.55rem]">
+              <span className="block font-heading text-[2.4rem] leading-[0.99] font-normal tracking-[-0.014em] text-brand sm:text-[3.15rem] lg:text-[3.75rem]">
                 Tres formas de
               </span>
-              <span className="mt-0.5 block font-heading text-[2.3rem] leading-[1.02] font-normal italic tracking-[-0.01em] text-accent sm:text-[3rem] lg:text-[3.55rem]">
+              <span className="mt-0.5 block font-heading text-[2.4rem] leading-[1.02] font-normal italic tracking-[-0.01em] text-accent sm:text-[3.15rem] lg:text-[3.75rem]">
                 llegar al cliente.
               </span>
             </h2>
           </div>
 
-          <p className="max-w-md text-base leading-relaxed text-muted-foreground lg:col-span-5 lg:justify-self-end lg:pb-1 sm:text-[17px]">
+          <p className="max-w-md text-[16.5px] leading-[1.68] tracking-[0.01em] text-muted-foreground lg:col-span-5 lg:justify-self-end lg:pb-1 sm:text-[18px]">
             {BUSINESS_MODELS_CONTENT.description}
           </p>
           </div>
@@ -88,11 +92,11 @@ export function BusinessModels({
                     />
                     <span
                       className={cn(
-                        "font-heading text-3xl leading-none font-normal tracking-[-0.01em] transition-colors sm:text-4xl lg:text-[2.6rem]",
+                        "font-heading text-[2rem] leading-none font-normal tracking-[0.02em] transition-colors sm:text-[2.45rem] lg:text-[2.8rem]",
                         fontHeading.className,
                         isSelected
                           ? "text-accent"
-                          : "text-brand/45 group-hover:text-brand"
+                          : "text-brand/40 group-hover:text-brand"
                       )}
                     >
                       {item.code}
@@ -102,13 +106,13 @@ export function BusinessModels({
                   <div className="md:col-span-7">
                     <h3
                       className={cn(
-                        "font-heading text-2xl font-normal tracking-[-0.01em] text-brand sm:text-[1.6rem]",
+                        "font-heading text-[1.45rem] leading-snug font-normal tracking-[-0.008em] text-brand sm:text-[1.7rem]",
                         fontHeading.className
                       )}
                     >
                       {item.target}
                     </h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                    <p className="mt-1.5 text-[15px] leading-[1.65] tracking-[0.01em] text-muted-foreground sm:text-[16px]">
                       {item.blurb}
                     </p>
                   </div>
@@ -116,8 +120,8 @@ export function BusinessModels({
                   <div className="flex items-center justify-between md:col-span-2 md:justify-end">
                     <span
                       className={cn(
-                        "font-mono text-[10px] font-bold uppercase tracking-[0.18em] md:mr-2",
-                        isSelected ? "text-accent" : "text-muted-foreground/70"
+                        "text-[11.5px] font-normal uppercase tracking-[0.2em] md:mr-2",
+                        isSelected ? "text-accent" : "text-muted-foreground/75"
                       )}
                     >
                       {isSelected ? "Ejemplo" : "Explorar"}
@@ -149,12 +153,12 @@ export function BusinessModels({
                         className="grid gap-4 border-t border-brand/10 px-6 pb-8 pt-6 md:grid-cols-12 md:gap-6 md:px-4"
                       >
                         <div className="md:col-span-3 md:pl-7">
-                          <p className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-accent">
+                          <p className="text-[11.5px] font-normal uppercase tracking-[0.2em] text-accent">
                             {BUSINESS_MODELS_CONTENT.exampleLabel}
                           </p>
                           <p
                             className={cn(
-                              "mt-1.5 font-heading text-xl font-normal italic text-brand",
+                              "mt-1.5 font-heading text-[1.3rem] leading-snug font-normal italic text-brand",
                               fontHeading.className
                             )}
                           >
@@ -162,7 +166,7 @@ export function BusinessModels({
                           </p>
                         </div>
 
-                        <p className="text-sm leading-relaxed text-ink sm:text-base md:col-span-8">
+                        <p className="text-[15.5px] leading-[1.68] tracking-[0.01em] text-ink sm:text-[16.5px] md:col-span-8">
                           {item.exampleSummary}
                         </p>
                       </div>

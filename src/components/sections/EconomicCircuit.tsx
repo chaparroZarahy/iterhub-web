@@ -305,24 +305,28 @@ export function EconomicCircuit({
         <Reveal>
           <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-accent-soft">
-              {CIRCUIT_CONTENT.eyebrow}
+            <p className="inline-flex items-center gap-2.5 text-[12px] font-normal uppercase tracking-[0.2em] text-accent-soft">
+              <span
+                aria-hidden="true"
+                className="inline-block h-[1px] w-5 bg-accent"
+              />
+              <span>{CIRCUIT_CONTENT.eyebrow}</span>
             </p>
 
             <h2
               id={headingId}
               className={cn("mt-4 font-heading font-normal", fontHeading.className)}
             >
-              <span className="block font-heading text-[2.3rem] leading-[1.0] font-normal tracking-[-0.012em] text-white sm:text-[3rem] lg:text-[3.55rem]">
+              <span className="block font-heading text-[2.4rem] leading-[0.99] font-normal tracking-[-0.014em] text-white sm:text-[3.15rem] lg:text-[3.75rem]">
                 Una compra financiada
               </span>
-              <span className="mt-0.5 block font-heading text-[2.3rem] leading-[1.02] font-normal italic tracking-[-0.01em] text-[#ff621c] sm:text-[3rem] lg:text-[3.55rem]">
+              <span className="mt-0.5 block font-heading text-[2.4rem] leading-[1.02] font-normal italic tracking-[-0.01em] text-[#ff621c] sm:text-[3.15rem] lg:text-[3.75rem]">
                 dentro del ecosistema.
               </span>
             </h2>
           </div>
 
-          <p className="max-w-md text-base leading-relaxed text-[#c6d6ee] lg:col-span-5 lg:justify-self-end lg:pb-1 sm:text-[17px]">
+          <p className="max-w-md text-[16.5px] leading-[1.68] tracking-[0.01em] text-[#c6d6ee] lg:col-span-5 lg:justify-self-end lg:pb-1 sm:text-[18px]">
             {CIRCUIT_CONTENT.description}
           </p>
           </div>
@@ -353,7 +357,7 @@ export function EconomicCircuit({
                 <div className="flex items-center justify-between">
                   <span
                     className={cn(
-                      "font-mono text-[11px] font-bold",
+                      "text-[12px] tracking-[0.14em] tabular-nums",
                       isSelected ? "text-accent-soft" : "text-mist"
                     )}
                   >
@@ -368,7 +372,7 @@ export function EconomicCircuit({
                   </span>
                 </div>
 
-                <span className="mt-4 block font-sans text-xs font-bold uppercase tracking-[0.08em]">
+                <span className="mt-4 block text-[13.5px] font-normal uppercase tracking-[0.11em]">
                   {step.shortLabel}
                 </span>
               </button>
@@ -404,10 +408,10 @@ export function EconomicCircuit({
                       : "border-mist/30 bg-navy/95 text-white/85"
                   )}
                 >
-                  <strong className="font-sans text-[11px] leading-tight font-bold uppercase tracking-[0.04em] sm:text-xs">
+                  <strong className="text-[12.5px] leading-tight font-normal uppercase tracking-[0.1em] sm:text-[13px]">
                     {node.label}
                   </strong>
-                  <small className="mt-0.5 text-[10px] leading-tight text-mist-soft">
+                  <small className="mt-0.5 text-[11.5px] leading-tight tracking-[0.02em] text-mist-soft">
                     {node.role}
                   </small>
                 </div>
@@ -415,10 +419,10 @@ export function EconomicCircuit({
             })}
 
             <div className="pointer-events-none absolute left-1/2 top-1/2 z-10 w-36 -translate-x-1/2 -translate-y-1/2 text-center">
-              <strong className="block font-sans text-sm font-bold uppercase tracking-[0.12em] text-white sm:text-base">
+              <strong className="block text-[16px] font-normal uppercase tracking-[0.18em] text-white sm:text-[17px]">
                 {CIRCUIT_CONTENT.coreTitle}
               </strong>
-              <small className="mt-1 block text-[10px] uppercase tracking-[0.14em] text-mist">
+              <small className="mt-1 block text-[11px] uppercase tracking-[0.18em] text-mist">
                 {CIRCUIT_CONTENT.coreSubtitle}
               </small>
             </div>
@@ -427,7 +431,7 @@ export function EconomicCircuit({
           {/* Crisp White Editorial Detail Panel */}
           <div className="flex flex-col justify-between bg-white p-7 text-brand sm:p-9 lg:col-span-5">
             <div>
-              <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-accent">
+              <p className="text-[11.5px] font-normal uppercase tracking-[0.2em] tabular-nums text-accent">
                 Paso 0{stepIndex + 1} de 0{CIRCUIT_CONTENT.steps.length} ·
                 Demostración
               </p>
@@ -442,33 +446,33 @@ export function EconomicCircuit({
                 >
                   <h3
                     className={cn(
-                      "mt-3 font-heading text-[1.65rem] leading-[1.14] font-normal tracking-[-0.01em] text-brand sm:text-[1.8rem]",
+                      "mt-3 font-heading text-[1.7rem] leading-[1.12] font-normal tracking-[-0.01em] text-brand sm:text-[1.9rem]",
                       fontHeading.className
                     )}
                   >
                     {currentStep.title}
                   </h3>
 
-                  <p className="mt-3 min-h-[4rem] text-sm leading-relaxed text-muted-foreground">
+                  <p className="mt-3 min-h-[4rem] text-[15.5px] leading-[1.64] tracking-[0.01em] text-muted-foreground">
                     {currentStep.description}
                   </p>
 
                   <div className="my-6 border-y border-brand/12 bg-paper px-4 py-4">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-2 font-sans text-xs font-bold uppercase tracking-[0.06em] text-brand">
+                      <span className="inline-flex items-center gap-2 text-[13px] font-normal uppercase tracking-[0.1em] text-brand">
                         <span className="text-accent">
                           <StepIcon kind={currentStep.iconKind} />
                         </span>
                         <span>{currentStep.area}</span>
                       </span>
-                      <span className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-brand">
+                      <span className="text-[11px] font-normal uppercase tracking-[0.16em] text-brand">
                         {currentStep.badge}
                       </span>
                     </div>
-                    <div className="mt-2.5 flex items-baseline justify-between gap-2 text-xs text-muted-foreground">
+                    <div className="mt-2.5 flex items-baseline justify-between gap-2 text-[13.5px] tracking-[0.01em] text-muted-foreground">
                       <span>{currentStep.detail}</span>
                       {currentStep.value ? (
-                        <strong className="shrink-0 font-mono text-sm font-bold text-brand">
+                        <strong className="shrink-0 text-[15.5px] font-normal tracking-[0.03em] tabular-nums text-brand">
                           {currentStep.value}
                         </strong>
                       ) : null}
@@ -525,7 +529,7 @@ export function EconomicCircuit({
         </div>
 
         {/* Clean editorial legend */}
-        <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/10 pt-5 text-xs text-mist-soft">
+        <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/10 pt-5 text-[13.5px] tracking-[0.015em] text-mist-soft">
           <span className="inline-flex items-center gap-2">
             <span
               aria-hidden="true"

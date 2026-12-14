@@ -15,11 +15,6 @@ export interface NavbarProps {
   className?: string;
 }
 
-const NAV_FONT_STYLE = {
-  fontFamily:
-    '"Avenir Next", Avenir, var(--font-manrope), "Segoe UI", system-ui, -apple-system, sans-serif',
-} as const;
-
 export function Navbar({ items = NAV_ITEMS, className }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -138,7 +133,6 @@ export function Navbar({ items = NAV_ITEMS, className }: NavbarProps) {
           <div className="hidden items-center gap-8 xl:flex">
             <nav
               aria-label="Navegación principal"
-              style={NAV_FONT_STYLE}
               className="flex items-center gap-6"
             >
               {navLinks.map((item) => {
@@ -149,10 +143,10 @@ export function Navbar({ items = NAV_ITEMS, className }: NavbarProps) {
                     href={resolveAnchorHref(item.href)}
                     aria-current={isActive ? "location" : undefined}
                     className={cn(
-                      "group relative whitespace-nowrap py-1.5 text-[11px] font-medium uppercase tracking-[0.06em] transition-colors duration-200",
+                      "group relative whitespace-nowrap py-1.5 text-[12.5px] font-normal uppercase tracking-[0.11em] transition-colors duration-200",
                       isActive
                         ? "text-white"
-                        : "text-white/75 hover:text-white"
+                        : "text-white/78 hover:text-white"
                     )}
                   >
                     <span>{item.label}</span>
@@ -215,10 +209,7 @@ export function Navbar({ items = NAV_ITEMS, className }: NavbarProps) {
             className="border-t border-mist/15 bg-navy/98 backdrop-blur-xl xl:hidden"
           >
             <Container className="py-6">
-              <ul
-                style={NAV_FONT_STYLE}
-                className="divide-y divide-white/[0.07]"
-              >
+              <ul className="divide-y divide-white/[0.07]">
                 {items.map((item) => {
                   const isActive = activeSection === item.sectionId;
                   return (
@@ -228,7 +219,7 @@ export function Navbar({ items = NAV_ITEMS, className }: NavbarProps) {
                         onClick={closeMobileMenu}
                         aria-current={isActive ? "location" : undefined}
                         className={cn(
-                          "flex items-center justify-between py-3.5 text-xs font-medium uppercase tracking-[0.06em] transition-colors",
+                          "flex items-center justify-between py-3.5 text-[13.5px] font-normal uppercase tracking-[0.12em] transition-colors",
                           isActive
                             ? "text-accent-soft"
                             : "text-white/85 hover:text-white"

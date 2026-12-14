@@ -44,9 +44,11 @@
   --font-heading: var(--font-forum), "Forum", serif;
   --font-display: var(--font-forum), "Forum", serif;
   --font-serif: var(--font-forum), "Forum", serif;
-  --font-sans: "Avenir Next", Avenir, var(--font-manrope), "Segoe UI", system-ui, -apple-system, sans-serif;
-  --font-button: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-sans: var(--font-forum), "Forum", serif;
+  --font-button: var(--font-forum), "Forum", serif;
+  --font-mono: var(--font-forum), "Forum", serif;
+  --default-font-family: var(--font-forum), "Forum", serif;
+  --default-mono-font-family: var(--font-forum), "Forum", serif;
 }
 
 html {
@@ -64,12 +66,24 @@ section[id] {
   }
 }
 
+html,
+body {
+  font-family: var(--font-forum), "Forum", serif;
+}
+
 body {
   background-color: var(--surface);
   color: var(--foreground);
-  font-family: var(--font-sans);
   text-rendering: optimizeLegibility;
   overflow-x: clip;
+}
+
+button,
+input,
+select,
+textarea,
+a {
+  font-family: inherit;
 }
 
 h1,

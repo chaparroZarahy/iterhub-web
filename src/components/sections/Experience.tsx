@@ -33,23 +33,27 @@ export function Experience({
         {/* Editorial Manifesto Header */}
         <Reveal>
           <div className="max-w-4xl">
-          <p className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-accent">
-            {EXPERIENCE_CONTENT.eyebrow}
+          <p className="inline-flex items-center gap-2.5 text-[12px] font-normal uppercase tracking-[0.2em] text-accent">
+            <span
+              aria-hidden="true"
+              className="inline-block h-[1px] w-5 bg-accent"
+            />
+            <span>{EXPERIENCE_CONTENT.eyebrow}</span>
           </p>
 
           <h2
             id={headingId}
             className={cn("mt-4 font-heading font-normal", fontHeading.className)}
           >
-            <span className="block font-heading text-[2.3rem] leading-[1.0] font-normal tracking-[-0.012em] text-brand sm:text-[3.15rem] lg:text-[3.7rem]">
+            <span className="block font-heading text-[2.4rem] leading-[0.99] font-normal tracking-[-0.014em] text-brand sm:text-[3.3rem] lg:text-[3.9rem]">
               Del taller a
             </span>
-            <span className="mt-0.5 block font-heading text-[2.3rem] leading-[1.02] font-normal italic tracking-[-0.01em] text-accent sm:text-[3.15rem] lg:text-[3.7rem]">
+            <span className="mt-0.5 block font-heading text-[2.4rem] leading-[1.02] font-normal italic tracking-[-0.01em] text-accent sm:text-[3.3rem] lg:text-[3.9rem]">
               la tienda digital.
             </span>
           </h2>
 
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+          <p className="mt-6 max-w-2xl text-[16.5px] leading-[1.68] tracking-[0.01em] text-muted-foreground sm:text-[18.5px]">
             {EXPERIENCE_CONTENT.description}
           </p>
           </div>
@@ -64,24 +68,24 @@ export function Experience({
               className="grid gap-4 border-b border-brand/15 py-8 transition-colors hover:bg-paper/60 sm:py-10 md:grid-cols-12 md:items-baseline md:gap-8"
             >
               <div className="flex items-center gap-3 md:col-span-3">
-                <span className="font-mono text-[11px] font-bold text-mist">
+                <span className="text-[12px] tracking-[0.14em] tabular-nums text-mist">
                   0{index + 1}
                 </span>
-                <p className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-accent">
+                <p className="text-[12px] font-normal uppercase tracking-[0.18em] text-accent">
                   {item.category}
                 </p>
               </div>
 
               <h3
                 className={cn(
-                  "font-heading text-2xl leading-snug font-normal tracking-[-0.01em] text-brand sm:text-[1.55rem] md:col-span-4",
+                  "font-heading text-[1.45rem] leading-snug font-normal tracking-[-0.008em] text-brand sm:text-[1.65rem] md:col-span-4",
                   fontHeading.className
                 )}
               >
                 {item.title}
               </h3>
 
-              <p className="text-sm leading-relaxed text-muted-foreground sm:text-base md:col-span-5">
+              <p className="text-[15.5px] leading-[1.66] tracking-[0.01em] text-muted-foreground sm:text-[16.5px] md:col-span-5">
                 {item.description}
               </p>
             </article>
@@ -94,7 +98,7 @@ export function Experience({
           <div className="mt-16 grid items-center gap-8 border-l-[3px] border-accent pl-6 sm:pl-8 lg:grid-cols-12">
           <p
             className={cn(
-              "font-heading text-2xl leading-snug font-normal italic text-brand sm:text-[1.85rem] lg:col-span-8",
+              "font-heading text-[1.55rem] leading-[1.35] font-normal italic tracking-[-0.005em] text-brand sm:text-[1.95rem] lg:col-span-8",
               fontHeading.className
             )}
           >

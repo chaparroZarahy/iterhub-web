@@ -50,23 +50,27 @@ export function Assistances({
         {/* Asymmetric Split */}
         <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-14">
           <Reveal className="lg:col-span-5">
-            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-accent">
-              {ASSISTANCES_CONTENT.eyebrow}
+            <p className="inline-flex items-center gap-2.5 text-[12px] font-normal uppercase tracking-[0.2em] text-accent">
+              <span
+                aria-hidden="true"
+                className="inline-block h-[1px] w-5 bg-accent"
+              />
+              <span>{ASSISTANCES_CONTENT.eyebrow}</span>
             </p>
 
             <h2
               id={headingId}
               className={cn("mt-4 font-heading font-normal", fontHeading.className)}
             >
-              <span className="block font-heading text-[2.3rem] leading-[1.0] font-normal tracking-[-0.012em] text-brand sm:text-[2.95rem] lg:text-[3.4rem]">
+              <span className="block font-heading text-[2.4rem] leading-[0.99] font-normal tracking-[-0.014em] text-brand sm:text-[3.1rem] lg:text-[3.6rem]">
                 Un agente
               </span>
-              <span className="mt-0.5 block font-heading text-[2.3rem] leading-[1.02] font-normal italic tracking-[-0.01em] text-accent sm:text-[2.95rem] lg:text-[3.4rem]">
+              <span className="mt-0.5 block font-heading text-[2.4rem] leading-[1.02] font-normal italic tracking-[-0.01em] text-accent sm:text-[3.1rem] lg:text-[3.6rem]">
                 para cada servicio.
               </span>
             </h2>
 
-            <p className="mt-6 text-base leading-relaxed text-muted-foreground">
+            <p className="mt-6 text-[16.5px] leading-[1.68] tracking-[0.01em] text-muted-foreground sm:text-[17.5px]">
               {ASSISTANCES_CONTENT.description}
             </p>
 
@@ -109,10 +113,10 @@ export function Assistances({
                       <ScenarioIcon iconKey={scenario.iconKey} />
                     </span>
                     <span>
-                      <strong className="block font-sans text-sm font-bold tracking-[-0.01em]">
+                      <strong className="block text-[17.5px] leading-snug font-normal tracking-[0.005em]">
                         {scenario.title}
                       </strong>
-                      <small className="mt-1 block text-xs leading-relaxed text-muted-foreground">
+                      <small className="mt-1 block text-[14px] leading-[1.58] tracking-[0.01em] text-muted-foreground">
                         {scenario.subtitle}
                       </small>
                     </span>
@@ -124,7 +128,7 @@ export function Assistances({
 
           {/* Minimal Architectural Conversation Preview */}
           <Reveal delay={0.12} className="lg:col-span-7">
-            <div className="mb-3 flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
+            <div className="mb-3 flex items-center justify-between text-[11.5px] font-normal uppercase tracking-[0.18em] text-muted-foreground">
               <span>Vista conceptual / Asistencias IA</span>
               <span className="text-accent">{ASSISTANCES_CONTENT.demoBadge}</span>
             </div>
@@ -132,15 +136,15 @@ export function Assistances({
             <div className="flex min-h-[440px] flex-col overflow-hidden border border-brand/15 bg-paper shadow-[0_24px_60px_-34px_rgba(0,32,96,0.22)]">
               <div className="flex items-center justify-between gap-4 border-b border-mist/20 bg-navy px-6 py-4 text-white">
                 <div>
-                  <strong className="block font-sans text-xs font-bold uppercase tracking-[0.12em]">
+                  <strong className="block text-[15px] font-normal uppercase tracking-[0.14em]">
                     {activeScenario.chatTitle}
                   </strong>
-                  <span className="mt-0.5 block text-[11px] text-mist-soft">
+                  <span className="mt-0.5 block text-[13px] tracking-[0.015em] text-mist-soft">
                     {activeScenario.chatFoot}
                   </span>
                 </div>
 
-                <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-white/75">
+                <span className="inline-flex items-center gap-2 text-[11.5px] uppercase tracking-[0.18em] text-white/80">
                   <span
                     aria-hidden="true"
                     className="h-2 w-2 rounded-full bg-accent"
@@ -166,7 +170,7 @@ export function Assistances({
                         ease: [0.22, 1, 0.36, 1],
                       }}
                       className={cn(
-                        "max-w-[88%] border px-5 py-3.5 text-sm leading-relaxed",
+                        "max-w-[88%] border px-5 py-3.5 text-[15.5px] leading-[1.62] tracking-[0.01em]",
                         isPerson
                           ? "self-end border-brand/15 bg-brand text-white"
                           : "self-start border-brand/12 bg-white text-ink"
@@ -174,7 +178,7 @@ export function Assistances({
                     >
                       <span
                         className={cn(
-                          "mb-1 block font-mono text-[10px] font-bold uppercase tracking-[0.16em]",
+                          "mb-1.5 block text-[11px] font-normal uppercase tracking-[0.18em]",
                           isPerson ? "text-mist-soft" : "text-accent"
                         )}
                       >
@@ -187,7 +191,7 @@ export function Assistances({
               </div>
 
               <div className="flex items-center justify-between gap-4 border-t border-brand/12 bg-white px-6 py-4">
-                <span className="text-xs text-muted-foreground">
+                <span className="text-[13.5px] leading-snug tracking-[0.01em] text-muted-foreground">
                   Respuestas guiadas por reglas y conocimiento del aliado.
                 </span>
 

@@ -41,7 +41,7 @@ export function Footer({ items = NAV_ITEMS, className }: FooterProps) {
               <a
                 key={item.href}
                 href={item.href}
-                className="text-xs font-medium tracking-[0.04em] text-white/70 transition-colors hover:text-accent-soft"
+                className="text-[13px] font-normal uppercase tracking-[0.1em] text-white/75 transition-colors hover:text-accent-soft"
               >
                 {item.label}
               </a>
@@ -49,11 +49,11 @@ export function Footer({ items = NAV_ITEMS, className }: FooterProps) {
           </nav>
         </div>
 
-        <div className="mt-10 flex flex-col justify-between gap-3 border-t border-white/10 pt-6 text-xs text-mist sm:flex-row sm:items-center">
-          <p>
+        <div className="mt-10 flex flex-col justify-between gap-3 border-t border-white/10 pt-6 text-[13px] text-mist sm:flex-row sm:items-center">
+          <p className="tracking-[0.03em]">
             © {COPYRIGHT_YEAR} {siteConfig.name}
           </p>
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/45">
+          <p className="text-[12px] uppercase tracking-[0.18em] text-white/50">
             IA · Comercio · Financiación · Asistencias
           </p>
         </div>

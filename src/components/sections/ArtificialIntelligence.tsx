@@ -33,25 +33,29 @@ export function ArtificialIntelligence({
         <Reveal>
           <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
-              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-accent-soft">
-                {AI_CONTENT.eyebrow}
+              <p className="inline-flex items-center gap-2.5 text-[12px] font-normal uppercase tracking-[0.2em] text-accent-soft">
+                <span
+                  aria-hidden="true"
+                  className="inline-block h-[1px] w-5 bg-accent"
+                />
+                <span>{AI_CONTENT.eyebrow}</span>
               </p>
 
               <h2
                 id={headingId}
                 className={cn("mt-4 font-heading font-normal", fontHeading.className)}
               >
-                <span className="block font-heading text-[2.3rem] leading-[1.0] font-normal tracking-[-0.012em] text-white sm:text-[3rem] lg:text-[3.55rem]">
+                <span className="block font-heading text-[2.4rem] leading-[0.99] font-normal tracking-[-0.014em] text-white sm:text-[3.15rem] lg:text-[3.75rem]">
                   De aprender IA
                 </span>
-                <span className="mt-0.5 block font-heading text-[2.3rem] leading-[1.02] font-normal italic tracking-[-0.01em] text-[#ff621c] sm:text-[3rem] lg:text-[3.55rem]">
+                <span className="mt-0.5 block font-heading text-[2.4rem] leading-[1.02] font-normal italic tracking-[-0.01em] text-[#ff621c] sm:text-[3.15rem] lg:text-[3.75rem]">
                   a ponerla en operación.
                 </span>
               </h2>
             </div>
 
             <div className="lg:col-span-5">
-              <p className="text-base leading-relaxed text-[#c6d6ee] sm:text-[17px]">
+              <p className="text-[16.5px] leading-[1.68] tracking-[0.01em] text-[#c6d6ee] sm:text-[18px]">
                 {AI_CONTENT.description}
               </p>
             </div>
@@ -64,16 +68,16 @@ export function ArtificialIntelligence({
             {/* Minimal architectural window chrome */}
             <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/12 bg-night px-6 py-4 text-white">
               <div className="flex items-center gap-3">
-                <span className="font-sans text-xs font-bold uppercase tracking-[0.16em]">
-                  UBUNTEC <span className="text-accent-soft">IA</span>
+                <span className="text-[13px] font-normal uppercase tracking-[0.2em]">
+                  UBUNTEC <span className="italic text-accent-soft">IA</span>
                 </span>
                 <span className="hidden h-3 w-[1px] bg-white/20 sm:inline-block" />
-                <span className="hidden font-mono text-[10px] uppercase tracking-[0.16em] text-mist-soft sm:inline">
+                <span className="hidden text-[11.5px] uppercase tracking-[0.18em] text-mist-soft sm:inline">
                   Líneas de trabajo · 01 — 06
                 </span>
               </div>
 
-              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/60">
+              <span className="text-[12px] uppercase tracking-[0.18em] tabular-nums text-white/65">
                 {String(selectedIndex + 1).padStart(2, "0")} / 06
               </span>
             </div>
@@ -112,7 +116,7 @@ export function ArtificialIntelligence({
 
                       <span
                         className={cn(
-                          "mt-0.5 font-mono text-[11px] font-bold",
+                          "mt-1 text-[12px] tracking-[0.14em] tabular-nums",
                           isSelected ? "text-accent-soft" : "text-mist/70"
                         )}
                       >
@@ -120,10 +124,10 @@ export function ArtificialIntelligence({
                       </span>
 
                       <span className="min-w-0 flex-1">
-                        <strong className="block font-sans text-sm font-bold tracking-[-0.01em] sm:text-[15px]">
+                        <strong className="block text-[17px] leading-snug font-normal tracking-[0.005em] sm:text-[18px]">
                           {line.title}
                         </strong>
-                        <small className="mt-1 block text-xs leading-relaxed text-[#b5c7e3]">
+                        <small className="mt-1 block text-[13.5px] leading-[1.55] tracking-[0.01em] text-[#b5c7e3]">
                           {line.shortDescription}
                         </small>
                       </span>
@@ -145,20 +149,20 @@ export function ArtificialIntelligence({
                   exit={{ opacity: 0, y: -8 }}
                   transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  <p className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-accent">
+                  <p className="text-[12px] font-normal uppercase tracking-[0.2em] text-accent">
                     {activeLine.categoryLabel}
                   </p>
 
                   <h3
                     className={cn(
-                      "mt-3 font-heading text-3xl leading-[1.14] font-normal tracking-[-0.01em] text-brand sm:text-[2.15rem]",
+                      "mt-3 font-heading text-[1.95rem] leading-[1.12] font-normal tracking-[-0.01em] text-brand sm:text-[2.25rem]",
                       fontHeading.className
                     )}
                   >
                     {activeLine.detailTitle}
                   </h3>
 
-                  <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">
+                  <p className="mt-4 max-w-xl text-[16.5px] leading-[1.68] tracking-[0.01em] text-muted-foreground">
                     {activeLine.detailDescription}
                   </p>
 
@@ -166,9 +170,9 @@ export function ArtificialIntelligence({
                     {activeLine.bullets.map((bullet, bulletIdx) => (
                       <li
                         key={bullet}
-                        className="flex items-baseline gap-4 py-4 text-sm font-medium text-ink sm:text-[15px]"
+                        className="flex items-baseline gap-4 py-4 text-[15.5px] leading-[1.55] font-normal tracking-[0.01em] text-ink sm:text-[16.5px]"
                       >
-                        <span className="font-mono text-[11px] font-bold text-accent">
+                        <span className="text-[12px] tracking-[0.14em] tabular-nums text-accent">
                           0{bulletIdx + 1}
                         </span>
                         <span>{bullet}</span>
@@ -180,7 +184,7 @@ export function ArtificialIntelligence({
 
               {/* Horizontal roadmap integrated cleanly at foot of stage */}
               <div className="mt-10 border-t border-brand/12 pt-6">
-                <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
+                <p className="text-[11.5px] font-normal uppercase tracking-[0.2em] text-muted-foreground">
                   Ruta de implementación
                 </p>
                 <div
@@ -195,7 +199,7 @@ export function ArtificialIntelligence({
                           className="h-3.5 w-3.5 text-accent"
                         />
                       ) : null}
-                      <span className="text-xs font-bold uppercase tracking-[0.08em] text-brand">
+                      <span className="text-[12.5px] font-normal uppercase tracking-[0.12em] text-brand">
                         {step}
                       </span>
                     </Fragment>
