@@ -41,10 +41,11 @@
   --color-border-strong: var(--border-strong);
   --color-border-dark: var(--border-dark);
 
-  --font-heading: var(--font-forum), Georgia, "Times New Roman", serif;
-  --font-display: var(--font-forum), Georgia, "Times New Roman", serif;
-  --font-serif: var(--font-forum), Georgia, "Times New Roman", serif;
+  --font-heading: var(--font-forum), "Forum", serif;
+  --font-display: var(--font-forum), "Forum", serif;
+  --font-serif: var(--font-forum), "Forum", serif;
   --font-sans: "Avenir Next", Avenir, var(--font-manrope), "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-button: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -72,8 +73,12 @@ body {
 }
 
 h1,
-h2 {
-  font-family: var(--font-heading);
+h2,
+h3,
+h1 *,
+h2 *,
+h3 * {
+  font-family: var(--font-forum), "Forum", serif;
   font-weight: 400;
   font-synthesis-style: auto;
 }

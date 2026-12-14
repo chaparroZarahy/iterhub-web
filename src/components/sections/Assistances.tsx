@@ -3,9 +3,10 @@
 import { motion } from "framer-motion";
 import { BookOpen, RefreshCw, RotateCcw, ShoppingBag } from "lucide-react";
 import { useState } from "react";
-import { Button, Container } from "@/components/ui";
+import { Button, Container, Reveal } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { ASSISTANCES_CONTENT, SECTION_IDS } from "@/lib/constants";
+import { fontHeading } from "@/lib/fonts";
 import type { AssistanceScenario, SectionBaseProps } from "@/types";
 
 export type AssistancesProps = SectionBaseProps;
@@ -46,18 +47,21 @@ export function Assistances({
       className={cn("bg-white py-24 text-brand sm:py-32", className)}
     >
       <Container>
-        {/* Asymmetric Split inspired by Iterhub's Aula composition */}
+        {/* Asymmetric Split */}
         <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-14">
-          <div className="lg:col-span-5">
+          <Reveal className="lg:col-span-5">
             <p className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-accent">
               {ASSISTANCES_CONTENT.eyebrow}
             </p>
 
-            <h2 id={headingId} className="mt-4">
-              <span className="block font-heading text-[2.65rem] leading-[1.02] font-normal tracking-[-0.012em] text-brand sm:text-[3.4rem] lg:text-[3.9rem]">
+            <h2
+              id={headingId}
+              className={cn("mt-4 font-heading font-normal", fontHeading.className)}
+            >
+              <span className="block font-heading text-[2.3rem] leading-[1.0] font-normal tracking-[-0.012em] text-brand sm:text-[2.95rem] lg:text-[3.4rem]">
                 Un agente
               </span>
-              <span className="mt-0.5 block font-heading text-[2.65rem] leading-[1.04] font-normal italic tracking-[-0.01em] text-accent sm:text-[3.4rem] lg:text-[3.9rem]">
+              <span className="mt-0.5 block font-heading text-[2.3rem] leading-[1.02] font-normal italic tracking-[-0.01em] text-accent sm:text-[2.95rem] lg:text-[3.4rem]">
                 para cada servicio.
               </span>
             </h2>
@@ -116,10 +120,10 @@ export function Assistances({
                 );
               })}
             </div>
-          </div>
+          </Reveal>
 
           {/* Minimal Architectural Conversation Preview */}
-          <div className="lg:col-span-7">
+          <Reveal delay={0.12} className="lg:col-span-7">
             <div className="mb-3 flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
               <span>Vista conceptual / Asistencias IA</span>
               <span className="text-accent">{ASSISTANCES_CONTENT.demoBadge}</span>
@@ -203,7 +207,7 @@ export function Assistances({
                 </Button>
               </div>
             </div>
-          </div>
+          </Reveal>
         </div>
       </Container>
     </section>

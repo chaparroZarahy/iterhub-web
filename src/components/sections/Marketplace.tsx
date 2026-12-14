@@ -3,9 +3,10 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { BookOpen, Headphones, Ticket } from "lucide-react";
 import { useState } from "react";
-import { Container } from "@/components/ui";
+import { Container, Reveal } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { MARKETPLACE_CONTENT, SECTION_IDS } from "@/lib/constants";
+import { fontHeading } from "@/lib/fonts";
 import type { SectionBaseProps } from "@/types";
 
 export type MarketplaceProps = SectionBaseProps;
@@ -45,7 +46,7 @@ export function Marketplace({
       <Container>
         {/* Flipped Asymmetric Split: Storefront Frame Left, Editorial Copy & Stages Right */}
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
-          <div className="order-2 lg:order-1 lg:col-span-7">
+          <Reveal delay={0.12} className="order-2 lg:order-1 lg:col-span-7">
             <div className="mb-3 flex items-center justify-between font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-muted-foreground">
               <span>Vista conceptual / {MARKETPLACE_CONTENT.storeHeaderTitle}</span>
               <span className="text-brand">{MARKETPLACE_CONTENT.bannerEyebrow}</span>
@@ -88,7 +89,12 @@ export function Marketplace({
                       <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-accent-soft">
                         Etapa {activeStage.stepNumber} · {activeStage.label}
                       </p>
-                      <h3 className="mt-3 font-sans text-2xl leading-[1.18] font-bold tracking-[-0.02em] sm:text-[1.65rem]">
+                      <h3
+                        className={cn(
+                          "mt-3 font-heading text-3xl leading-[1.14] font-normal tracking-[-0.01em] sm:text-[2.1rem]",
+                          fontHeading.className
+                        )}
+                      >
                         {activeStage.bannerTitle}
                       </h3>
                       <p className="mt-3 text-sm leading-relaxed text-[#dce6f7] sm:text-[15px]">
@@ -128,18 +134,21 @@ export function Marketplace({
                 </div>
               </div>
             </div>
-          </div>
+          </Reveal>
 
-          <div className="order-1 lg:order-2 lg:col-span-5">
+          <Reveal className="order-1 lg:order-2 lg:col-span-5">
             <p className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-accent">
               {MARKETPLACE_CONTENT.eyebrow}
             </p>
 
-            <h2 id={headingId} className="mt-4">
-              <span className="block font-heading text-[2.65rem] leading-[1.02] font-normal tracking-[-0.012em] text-brand sm:text-[3.4rem] lg:text-[3.9rem]">
+            <h2
+              id={headingId}
+              className={cn("mt-4 font-heading font-normal", fontHeading.className)}
+            >
+              <span className="block font-heading text-[2.3rem] leading-[1.0] font-normal tracking-[-0.012em] text-brand sm:text-[2.95rem] lg:text-[3.4rem]">
                 Un canal de venta
               </span>
-              <span className="mt-0.5 block font-heading text-[2.65rem] leading-[1.04] font-normal italic tracking-[-0.01em] text-accent sm:text-[3.4rem] lg:text-[3.9rem]">
+              <span className="mt-0.5 block font-heading text-[2.3rem] leading-[1.02] font-normal italic tracking-[-0.01em] text-accent sm:text-[2.95rem] lg:text-[3.4rem]">
                 para el aliado y sus comercios.
               </span>
             </h2>
@@ -209,7 +218,7 @@ export function Marketplace({
               </strong>{" "}
               {MARKETPLACE_CONTENT.modalitiesNote}
             </p>
-          </div>
+          </Reveal>
         </div>
       </Container>
     </section>

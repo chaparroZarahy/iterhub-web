@@ -3,9 +3,10 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { useState } from "react";
-import { Container } from "@/components/ui";
+import { Container, Reveal } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { BUSINESS_MODELS_CONTENT, SECTION_IDS } from "@/lib/constants";
+import { fontHeading } from "@/lib/fonts";
 import type { SectionBaseProps } from "@/types";
 
 export type BusinessModelsProps = SectionBaseProps;
@@ -25,17 +26,21 @@ export function BusinessModels({
     >
       <Container>
         {/* Asymmetric editorial heading */}
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+        <Reveal>
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <p className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-accent">
               {BUSINESS_MODELS_CONTENT.eyebrow}
             </p>
 
-            <h2 id={headingId} className="mt-4">
-              <span className="block font-heading text-[2.65rem] leading-[1.02] font-normal tracking-[-0.012em] text-brand sm:text-[3.45rem] lg:text-[4.1rem]">
+            <h2
+              id={headingId}
+              className={cn("mt-4 font-heading font-normal", fontHeading.className)}
+            >
+              <span className="block font-heading text-[2.3rem] leading-[1.0] font-normal tracking-[-0.012em] text-brand sm:text-[3rem] lg:text-[3.55rem]">
                 Tres formas de
               </span>
-              <span className="mt-0.5 block font-heading text-[2.65rem] leading-[1.04] font-normal italic tracking-[-0.01em] text-accent sm:text-[3.45rem] lg:text-[4.1rem]">
+              <span className="mt-0.5 block font-heading text-[2.3rem] leading-[1.02] font-normal italic tracking-[-0.01em] text-accent sm:text-[3rem] lg:text-[3.55rem]">
                 llegar al cliente.
               </span>
             </h2>
@@ -44,14 +49,16 @@ export function BusinessModels({
           <p className="max-w-md text-base leading-relaxed text-muted-foreground lg:col-span-5 lg:justify-self-end lg:pb-1 sm:text-[17px]">
             {BUSINESS_MODELS_CONTENT.description}
           </p>
-        </div>
+          </div>
+        </Reveal>
 
-        {/* Full-width hairline editorial rows (no repetitive card grid) */}
-        <div
-          role="group"
-          aria-label="Modelos de negocio"
-          className="mt-16 border-t border-brand/15"
-        >
+        {/* Full-width hairline editorial rows */}
+        <Reveal delay={0.1}>
+          <div
+            role="group"
+            aria-label="Modelos de negocio"
+            className="mt-16 border-t border-brand/15"
+          >
           {BUSINESS_MODELS_CONTENT.items.map((item, index) => {
             const isSelected = index === selectedIndex;
 
@@ -81,10 +88,11 @@ export function BusinessModels({
                     />
                     <span
                       className={cn(
-                        "font-sans text-3xl leading-none font-bold tracking-[-0.03em] transition-colors sm:text-4xl lg:text-[2.6rem]",
+                        "font-heading text-3xl leading-none font-normal tracking-[-0.01em] transition-colors sm:text-4xl lg:text-[2.6rem]",
+                        fontHeading.className,
                         isSelected
                           ? "text-accent"
-                          : "text-brand/35 group-hover:text-brand"
+                          : "text-brand/45 group-hover:text-brand"
                       )}
                     >
                       {item.code}
@@ -92,7 +100,12 @@ export function BusinessModels({
                   </div>
 
                   <div className="md:col-span-7">
-                    <h3 className="font-sans text-xl font-bold tracking-[-0.02em] text-brand sm:text-[1.35rem]">
+                    <h3
+                      className={cn(
+                        "font-heading text-2xl font-normal tracking-[-0.01em] text-brand sm:text-[1.6rem]",
+                        fontHeading.className
+                      )}
+                    >
                       {item.target}
                     </h3>
                     <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground sm:text-base">
@@ -139,7 +152,12 @@ export function BusinessModels({
                           <p className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-accent">
                             {BUSINESS_MODELS_CONTENT.exampleLabel}
                           </p>
-                          <p className="mt-1.5 font-sans text-base font-semibold text-brand">
+                          <p
+                            className={cn(
+                              "mt-1.5 font-heading text-xl font-normal italic text-brand",
+                              fontHeading.className
+                            )}
+                          >
                             {item.exampleTitle}
                           </p>
                         </div>
@@ -154,7 +172,8 @@ export function BusinessModels({
               </div>
             );
           })}
-        </div>
+          </div>
+        </Reveal>
       </Container>
     </section>
   );

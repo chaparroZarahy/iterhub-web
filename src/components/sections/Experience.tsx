@@ -1,13 +1,14 @@
 "use client";
 
 import { Play } from "lucide-react";
-import { Button, Container } from "@/components/ui";
+import { Button, Container, Reveal } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import {
   CIRCUIT_DEMO_EVENT,
   EXPERIENCE_CONTENT,
   SECTION_IDS,
 } from "@/lib/constants";
+import { fontHeading } from "@/lib/fonts";
 import type { SectionBaseProps } from "@/types";
 
 export type ExperienceProps = SectionBaseProps;
@@ -29,17 +30,21 @@ export function Experience({
       className={cn("bg-white py-24 text-brand sm:py-32", className)}
     >
       <Container>
-        {/* Editorial Manifesto Header (inspired by Iterhub's Sobre Iterhub / Ecosistema) */}
-        <div className="max-w-4xl">
+        {/* Editorial Manifesto Header */}
+        <Reveal>
+          <div className="max-w-4xl">
           <p className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-accent">
             {EXPERIENCE_CONTENT.eyebrow}
           </p>
 
-          <h2 id={headingId} className="mt-4">
-            <span className="block font-heading text-[2.65rem] leading-[1.02] font-normal tracking-[-0.012em] text-brand sm:text-[3.65rem] lg:text-[4.3rem]">
+          <h2
+            id={headingId}
+            className={cn("mt-4 font-heading font-normal", fontHeading.className)}
+          >
+            <span className="block font-heading text-[2.3rem] leading-[1.0] font-normal tracking-[-0.012em] text-brand sm:text-[3.15rem] lg:text-[3.7rem]">
               Del taller a
             </span>
-            <span className="mt-0.5 block font-heading text-[2.65rem] leading-[1.04] font-normal italic tracking-[-0.01em] text-accent sm:text-[3.65rem] lg:text-[4.3rem]">
+            <span className="mt-0.5 block font-heading text-[2.3rem] leading-[1.02] font-normal italic tracking-[-0.01em] text-accent sm:text-[3.15rem] lg:text-[3.7rem]">
               la tienda digital.
             </span>
           </h2>
@@ -47,10 +52,12 @@ export function Experience({
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
             {EXPERIENCE_CONTENT.description}
           </p>
-        </div>
+          </div>
+        </Reveal>
 
-        {/* Hairline Horizontal Case Index (no repetitive boxed cards) */}
-        <div className="mt-16 border-t border-brand/15">
+        {/* Hairline Horizontal Case Index */}
+        <Reveal delay={0.08}>
+          <div className="mt-16 border-t border-brand/15">
           {EXPERIENCE_CONTENT.cases.map((item, index) => (
             <article
               key={item.id}
@@ -65,7 +72,12 @@ export function Experience({
                 </p>
               </div>
 
-              <h3 className="font-sans text-lg leading-snug font-bold tracking-[-0.02em] text-brand sm:text-xl md:col-span-4">
+              <h3
+                className={cn(
+                  "font-heading text-2xl leading-snug font-normal tracking-[-0.01em] text-brand sm:text-[1.55rem] md:col-span-4",
+                  fontHeading.className
+                )}
+              >
                 {item.title}
               </h3>
 
@@ -74,11 +86,18 @@ export function Experience({
               </p>
             </article>
           ))}
-        </div>
+          </div>
+        </Reveal>
 
         {/* Clean Editorial Closing Callout */}
-        <div className="mt-16 grid items-center gap-8 border-l-[3px] border-accent pl-6 sm:pl-8 lg:grid-cols-12">
-          <p className="font-heading text-2xl leading-snug font-normal italic text-brand sm:text-[1.85rem] lg:col-span-8">
+        <Reveal delay={0.14}>
+          <div className="mt-16 grid items-center gap-8 border-l-[3px] border-accent pl-6 sm:pl-8 lg:grid-cols-12">
+          <p
+            className={cn(
+              "font-heading text-2xl leading-snug font-normal italic text-brand sm:text-[1.85rem] lg:col-span-8",
+              fontHeading.className
+            )}
+          >
             “{EXPERIENCE_CONTENT.closingText}”
           </p>
 
@@ -98,7 +117,8 @@ export function Experience({
               {EXPERIENCE_CONTENT.closingCtaLabel}
             </Button>
           </div>
-        </div>
+          </div>
+        </Reveal>
       </Container>
     </section>
   );

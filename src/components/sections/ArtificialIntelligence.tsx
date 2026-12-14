@@ -3,9 +3,10 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { Fragment, useState } from "react";
-import { Container } from "@/components/ui";
+import { Container, Reveal } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { AI_CONTENT, SECTION_IDS } from "@/lib/constants";
+import { fontHeading } from "@/lib/fonts";
 import type { SectionBaseProps } from "@/types";
 
 export type ArtificialIntelligenceProps = SectionBaseProps;
@@ -23,113 +24,119 @@ export function ArtificialIntelligence({
       id={id}
       aria-labelledby={headingId}
       className={cn(
-        "border-y border-brand/10 bg-paper py-24 text-brand sm:py-32",
+        "border-y border-white/10 bg-navy py-24 text-white sm:py-32",
         className
       )}
     >
       <Container>
         {/* Asymmetric Editorial Header */}
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
-            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-accent">
-              {AI_CONTENT.eyebrow}
-            </p>
+        <Reveal>
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-7">
+              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-accent-soft">
+                {AI_CONTENT.eyebrow}
+              </p>
 
-            <h2 id={headingId} className="mt-4">
-              <span className="block font-heading text-[2.65rem] leading-[1.02] font-normal tracking-[-0.012em] text-brand sm:text-[3.45rem] lg:text-[4.1rem]">
-                De aprender IA
-              </span>
-              <span className="mt-0.5 block font-heading text-[2.65rem] leading-[1.04] font-normal italic tracking-[-0.01em] text-accent sm:text-[3.45rem] lg:text-[4.1rem]">
-                a ponerla en operación.
-              </span>
-            </h2>
+              <h2
+                id={headingId}
+                className={cn("mt-4 font-heading font-normal", fontHeading.className)}
+              >
+                <span className="block font-heading text-[2.3rem] leading-[1.0] font-normal tracking-[-0.012em] text-white sm:text-[3rem] lg:text-[3.55rem]">
+                  De aprender IA
+                </span>
+                <span className="mt-0.5 block font-heading text-[2.3rem] leading-[1.02] font-normal italic tracking-[-0.01em] text-[#ff621c] sm:text-[3rem] lg:text-[3.55rem]">
+                  a ponerla en operación.
+                </span>
+              </h2>
+            </div>
+
+            <div className="lg:col-span-5">
+              <p className="text-base leading-relaxed text-[#c6d6ee] sm:text-[17px]">
+                {AI_CONTENT.description}
+              </p>
+            </div>
           </div>
+        </Reveal>
 
-          <div className="lg:col-span-5">
-            <p className="text-base leading-relaxed text-muted-foreground sm:text-[17px]">
-              {AI_CONTENT.description}
-            </p>
-          </div>
-        </div>
+        {/* Architectural 2-Pane Editorial Workbench */}
+        <Reveal delay={0.1}>
+          <div className="mt-14 overflow-hidden border border-mist/20 bg-white shadow-[0_28px_70px_-34px_rgba(4,13,36,0.75)]">
+            {/* Minimal architectural window chrome */}
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/12 bg-night px-6 py-4 text-white">
+              <div className="flex items-center gap-3">
+                <span className="font-sans text-xs font-bold uppercase tracking-[0.16em]">
+                  UBUNTEC <span className="text-accent-soft">IA</span>
+                </span>
+                <span className="hidden h-3 w-[1px] bg-white/20 sm:inline-block" />
+                <span className="hidden font-mono text-[10px] uppercase tracking-[0.16em] text-mist-soft sm:inline">
+                  Líneas de trabajo · 01 — 06
+                </span>
+              </div>
 
-        {/* Architectural 2-Pane Editorial Workbench (inspired by Iterhub's clean conceptual frame) */}
-        <div className="mt-14 overflow-hidden border border-brand/15 bg-white shadow-[0_24px_60px_-34px_rgba(0,32,96,0.22)]">
-          {/* Minimal architectural window chrome */}
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-mist/20 bg-navy px-6 py-4 text-white">
-            <div className="flex items-center gap-3">
-              <span className="font-sans text-xs font-bold uppercase tracking-[0.16em]">
-                UBUNTEC <span className="text-accent-soft">IA</span>
-              </span>
-              <span className="hidden h-3 w-[1px] bg-white/20 sm:inline-block" />
-              <span className="hidden font-mono text-[10px] uppercase tracking-[0.16em] text-mist-soft sm:inline">
-                Líneas de trabajo · 01 — 06
+              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/60">
+                {String(selectedIndex + 1).padStart(2, "0")} / 06
               </span>
             </div>
 
-            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/60">
-              {String(selectedIndex + 1).padStart(2, "0")} / 06
-            </span>
-          </div>
-
-          <div className="grid lg:grid-cols-12">
-            {/* Left vertical index rail */}
-            <div
-              role="group"
-              aria-label="Líneas de inteligencia artificial"
-              className="divide-y divide-brand/10 border-b border-brand/12 bg-paper/60 lg:col-span-5 lg:border-b-0 lg:border-r"
-            >
-              {AI_CONTENT.lines.map((line, index) => {
-                const isSelected = index === selectedIndex;
-                return (
-                  <button
-                    key={line.id}
-                    type="button"
-                    aria-pressed={isSelected}
-                    onClick={() => setSelectedIndex(index)}
-                    className={cn(
-                      "group relative flex w-full cursor-pointer items-start gap-4 px-6 py-5 text-left transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent",
-                      isSelected
-                        ? "bg-white text-brand"
-                        : "text-brand/75 hover:bg-white/70 hover:text-brand"
-                    )}
-                  >
-                    <span
-                      aria-hidden="true"
+            <div className="grid lg:grid-cols-12">
+              {/* Left vertical dark index rail */}
+              <div
+                role="group"
+                aria-label="Líneas de inteligencia artificial"
+                className="divide-y divide-white/10 border-b border-white/12 bg-[#09193c] lg:col-span-5 lg:border-b-0 lg:border-r"
+              >
+                {AI_CONTENT.lines.map((line, index) => {
+                  const isSelected = index === selectedIndex;
+                  return (
+                    <button
+                      key={line.id}
+                      type="button"
+                      aria-pressed={isSelected}
+                      onClick={() => setSelectedIndex(index)}
                       className={cn(
-                        "absolute inset-y-0 left-0 w-[3px] transition-colors",
+                        "group relative flex w-full cursor-pointer items-start gap-4 px-6 py-5 text-left transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent",
                         isSelected
-                          ? "bg-accent"
-                          : "bg-transparent group-hover:bg-mist"
-                      )}
-                    />
-
-                    <span
-                      className={cn(
-                        "mt-0.5 font-mono text-[11px] font-bold",
-                        isSelected ? "text-accent" : "text-muted-foreground/70"
+                          ? "bg-white/[0.08] text-white"
+                          : "text-white/75 hover:bg-white/[0.04] hover:text-white"
                       )}
                     >
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
+                      <span
+                        aria-hidden="true"
+                        className={cn(
+                          "absolute inset-y-0 left-0 w-[3px] transition-colors",
+                          isSelected
+                            ? "bg-accent"
+                            : "bg-transparent group-hover:bg-white/30"
+                        )}
+                      />
 
-                    <span className="min-w-0 flex-1">
-                      <strong className="block font-sans text-sm font-bold tracking-[-0.01em] sm:text-[15px]">
-                        {line.title}
-                      </strong>
-                      <small className="mt-1 block text-xs leading-relaxed text-muted-foreground">
-                        {line.shortDescription}
-                      </small>
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
+                      <span
+                        className={cn(
+                          "mt-0.5 font-mono text-[11px] font-bold",
+                          isSelected ? "text-accent-soft" : "text-mist/70"
+                        )}
+                      >
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
 
-            {/* Right spacious detail stage */}
-            <div
-              aria-live="polite"
-              className="flex flex-col justify-between p-7 sm:p-10 lg:col-span-7 lg:p-12"
-            >
+                      <span className="min-w-0 flex-1">
+                        <strong className="block font-sans text-sm font-bold tracking-[-0.01em] sm:text-[15px]">
+                          {line.title}
+                        </strong>
+                        <small className="mt-1 block text-xs leading-relaxed text-[#b5c7e3]">
+                          {line.shortDescription}
+                        </small>
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Right spacious detail stage */}
+              <div
+                aria-live="polite"
+                className="flex flex-col justify-between bg-white p-7 text-brand sm:p-10 lg:col-span-7 lg:p-12"
+              >
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeLine.id}
@@ -142,7 +149,12 @@ export function ArtificialIntelligence({
                     {activeLine.categoryLabel}
                   </p>
 
-                  <h3 className="mt-3 font-sans text-2xl leading-[1.18] font-bold tracking-[-0.02em] text-brand sm:text-[1.75rem]">
+                  <h3
+                    className={cn(
+                      "mt-3 font-heading text-3xl leading-[1.14] font-normal tracking-[-0.01em] text-brand sm:text-[2.15rem]",
+                      fontHeading.className
+                    )}
+                  >
                     {activeLine.detailTitle}
                   </h3>
 
@@ -191,8 +203,9 @@ export function ArtificialIntelligence({
                 </div>
               </div>
             </div>
+            </div>
           </div>
-        </div>
+        </Reveal>
       </Container>
     </section>
   );

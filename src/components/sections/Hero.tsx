@@ -104,19 +104,19 @@ export function Hero({ id = SECTION_IDS.inicio, className }: HeroProps) {
           >
             <motion.span
               {...fadeUp(0.14)}
-              className="block text-[3.35rem] leading-[0.98] font-normal tracking-[-0.012em] text-white sm:text-[4.65rem] lg:text-[5.75rem]"
+              className="block text-[2.9rem] leading-[0.97] font-normal tracking-[-0.012em] text-white sm:text-[4.05rem] lg:text-[5rem]"
             >
               IA, comercio
             </motion.span>
             <motion.span
               {...fadeUp(0.2)}
-              className="block text-[3.35rem] leading-[0.98] font-normal tracking-[-0.012em] text-white sm:text-[4.65rem] lg:text-[5.75rem]"
+              className="block text-[2.9rem] leading-[0.97] font-normal tracking-[-0.012em] text-white sm:text-[4.05rem] lg:text-[5rem]"
             >
               y financiación
             </motion.span>
             <motion.span
               {...fadeUp(0.26)}
-              className="block text-[3.35rem] leading-[1.02] font-normal italic tracking-[-0.01em] text-[#ff621c] sm:text-[4.65rem] lg:text-[5.75rem]"
+              className="block text-[2.9rem] leading-[1.0] font-normal italic tracking-[-0.01em] text-[#ff621c] sm:text-[4.05rem] lg:text-[5rem]"
             >
               conectados.
             </motion.span>

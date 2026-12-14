@@ -13,13 +13,14 @@ import {
   ShoppingCart,
 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Button, Container } from "@/components/ui";
+import { Button, Container, Reveal } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import {
   CIRCUIT_CONTENT,
   CIRCUIT_DEMO_EVENT,
   SECTION_IDS,
 } from "@/lib/constants";
+import { fontHeading } from "@/lib/fonts";
 import type {
   CircuitLinkStyle,
   CircuitNodeId,
@@ -301,17 +302,21 @@ export function EconomicCircuit({
     >
       <Container>
         {/* Asymmetric Monumental Header */}
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+        <Reveal>
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <p className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-accent-soft">
               {CIRCUIT_CONTENT.eyebrow}
             </p>
 
-            <h2 id={headingId} className="mt-4">
-              <span className="block font-heading text-[2.65rem] leading-[1.02] font-normal tracking-[-0.012em] text-white sm:text-[3.45rem] lg:text-[4.1rem]">
+            <h2
+              id={headingId}
+              className={cn("mt-4 font-heading font-normal", fontHeading.className)}
+            >
+              <span className="block font-heading text-[2.3rem] leading-[1.0] font-normal tracking-[-0.012em] text-white sm:text-[3rem] lg:text-[3.55rem]">
                 Una compra financiada
               </span>
-              <span className="mt-0.5 block font-heading text-[2.65rem] leading-[1.04] font-normal italic tracking-[-0.01em] text-[#ff621c] sm:text-[3.45rem] lg:text-[4.1rem]">
+              <span className="mt-0.5 block font-heading text-[2.3rem] leading-[1.02] font-normal italic tracking-[-0.01em] text-[#ff621c] sm:text-[3rem] lg:text-[3.55rem]">
                 dentro del ecosistema.
               </span>
             </h2>
@@ -320,14 +325,16 @@ export function EconomicCircuit({
           <p className="max-w-md text-base leading-relaxed text-[#c6d6ee] lg:col-span-5 lg:justify-self-end lg:pb-1 sm:text-[17px]">
             {CIRCUIT_CONTENT.description}
           </p>
-        </div>
+          </div>
+        </Reveal>
 
-        {/* Connected Horizontal 5-Step Pipeline (inspired by Iterhub's Fábrica IA flow strip) */}
-        <div
-          role="group"
-          aria-label="Pasos de la compra"
-          className="mt-14 grid grid-cols-2 gap-3 sm:grid-cols-5"
-        >
+        {/* Connected Horizontal 5-Step Pipeline */}
+        <Reveal delay={0.1}>
+          <div
+            role="group"
+            aria-label="Pasos de la compra"
+            className="mt-14 grid grid-cols-2 gap-3 sm:grid-cols-5"
+          >
           {CIRCUIT_CONTENT.steps.map((step, index) => {
             const isSelected = index === stepIndex;
             return (
@@ -433,7 +440,12 @@ export function EconomicCircuit({
                   exit={{ opacity: 0, y: -6 }}
                   transition={{ duration: 0.22 }}
                 >
-                  <h3 className="mt-3 font-sans text-xl leading-[1.2] font-bold tracking-[-0.02em] text-brand sm:text-[1.35rem]">
+                  <h3
+                    className={cn(
+                      "mt-3 font-heading text-[1.65rem] leading-[1.14] font-normal tracking-[-0.01em] text-brand sm:text-[1.8rem]",
+                      fontHeading.className
+                    )}
+                  >
                     {currentStep.title}
                   </h3>
 
@@ -530,6 +542,7 @@ export function EconomicCircuit({
           </span>
           <span className="text-white/55">{CIRCUIT_CONTENT.disclaimer}</span>
         </div>
+        </Reveal>
 
         <div className="sr-only" aria-live="polite">
           Paso {stepIndex + 1}. {currentStep.title}. {currentStep.description}
