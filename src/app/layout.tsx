@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Footer, Navbar } from "@/components/layout";
 import { MotionProvider } from "@/components/providers/MotionProvider";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
+import { StructuredData } from "@/components/seo/StructuredData";
 import { siteConfig } from "@/config/site";
 import { fontPrimary, fontVariables } from "@/lib/fonts";
 import { baseMetadata, baseViewport } from "@/lib/metadata";
@@ -21,6 +22,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        <StructuredData />
       </head>
       <body
         className={`${fontPrimary.className} min-h-full flex flex-col bg-background text-foreground font-sans transition-colors duration-300`}

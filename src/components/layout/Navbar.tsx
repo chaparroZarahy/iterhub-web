@@ -125,10 +125,11 @@ export function Navbar({ items = NAV_ITEMS, className }: NavbarProps) {
           >
             <Image
               src="/images/ubuntec-logo.png"
-              alt="Ubuntec"
+              alt="Logotipo institucional de Ubuntec"
               width={142}
               height={38}
-              priority
+              loading="eager"
+              fetchPriority="high"
               className="h-8 w-auto object-contain sm:h-9"
             />
           </a>

@@ -5,7 +5,7 @@ export const fontPrimary = Bricolage_Grotesque({
   weight: ["400", "500", "600", "700"],
   style: "normal",
   variable: "--font-bricolage",
-  display: "block",
+  display: "swap",
   preload: true,
   adjustFontFallback: false,
   fallback: ["sans-serif"],

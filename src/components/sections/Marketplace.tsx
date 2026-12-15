@@ -44,8 +44,96 @@ export function Marketplace({
       )}
     >
       <Container>
-        {/* Flipped Asymmetric Split: Storefront Frame Left, Editorial Copy & Stages Right */}
+        {/* Flipped Asymmetric Split: Editorial Copy & Stages first in DOM for H2 -> H3 outline, visually ordered left/right */}
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
+          <Reveal className="order-1 lg:order-2 lg:col-span-5">
+            <p className="inline-flex items-center gap-2.5 text-[14px] font-semibold uppercase tracking-[0.1em] text-accent">
+              <span
+                aria-hidden="true"
+                className="inline-block h-[1px] w-5 bg-accent"
+              />
+              <span>{MARKETPLACE_CONTENT.eyebrow}</span>
+            </p>
+
+            <h2
+              id={headingId}
+              className={cn("mt-4 font-heading font-semibold", fontHeading.className)}
+            >
+              <span className="block font-heading text-[2.1rem] leading-[1.04] font-semibold tracking-[-0.028em] text-foreground sm:text-[2.7rem] lg:text-[3.15rem]">
+                Un canal de venta
+              </span>
+              <span className="mt-0.5 block font-heading text-[2.1rem] leading-[1.06] font-semibold tracking-[-0.028em] text-accent sm:text-[2.7rem] lg:text-[3.15rem]">
+                para el aliado y sus comercios.
+              </span>
+            </h2>
+
+            <p className="mt-6 text-[17px] leading-[1.6] font-normal text-muted-foreground">
+              {MARKETPLACE_CONTENT.description}
+            </p>
+
+            {/* Clean hairline stage selector */}
+            <div
+              role="group"
+              aria-label="Etapas del marketplace"
+              className="mt-9 border-t border-border"
+            >
+              {MARKETPLACE_CONTENT.stages.map((stage, index) => {
+                const isSelected = index === selectedIndex;
+                return (
+                  <button
+                    key={stage.id}
+                    type="button"
+                    aria-pressed={isSelected}
+                    onClick={() => setSelectedIndex(index)}
+                    className={cn(
+                      "group relative flex w-full cursor-pointer items-center justify-between gap-4 border-b border-border py-4 pl-4 pr-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent",
+                      isSelected
+                        ? "bg-surface-card text-foreground"
+                        : "text-foreground/75 hover:bg-surface-card/60 hover:text-foreground"
+                    )}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        "absolute inset-y-0 left-0 w-[3px] transition-colors",
+                        isSelected
+                          ? "bg-accent"
+                          : "bg-transparent group-hover:bg-mist"
+                      )}
+                    />
+                    <span className="flex items-center gap-3.5">
+                      <span
+                        className={cn(
+                          "text-[13px] font-normal tracking-[0.06em] tabular-nums",
+                          isSelected ? "text-accent" : "text-muted-foreground/75"
+                        )}
+                      >
+                        {stage.stepNumber}
+                      </span>
+                      <span className="text-[16px] font-semibold tracking-[-0.015em]">
+                        {stage.label}
+                      </span>
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        "h-1.5 w-1.5 rounded-full transition-colors",
+                        isSelected ? "bg-accent" : "bg-transparent"
+                      )}
+                    />
+                  </button>
+                );
+              })}
+            </div>
+
+            <p className="mt-6 border-l-2 border-mist pl-4 text-[13px] leading-[1.62] font-normal text-muted-foreground sm:text-[13.5px]">
+              <strong className="font-semibold text-foreground">
+                {MARKETPLACE_CONTENT.modalitiesTitle}
+              </strong>{" "}
+              {MARKETPLACE_CONTENT.modalitiesNote}
+            </p>
+          </Reveal>
+
           <Reveal delay={0.12} className="order-2 lg:order-1 lg:col-span-7">
             <div className="mb-3 flex items-center justify-between text-[12px] font-bold uppercase tracking-[0.11em] text-muted-foreground">
               <span>Vista conceptual / {MARKETPLACE_CONTENT.storeHeaderTitle}</span>
@@ -134,94 +222,6 @@ export function Marketplace({
                 </div>
               </div>
             </div>
-          </Reveal>
-
-          <Reveal className="order-1 lg:order-2 lg:col-span-5">
-            <p className="inline-flex items-center gap-2.5 text-[14px] font-semibold uppercase tracking-[0.1em] text-accent">
-              <span
-                aria-hidden="true"
-                className="inline-block h-[1px] w-5 bg-accent"
-              />
-              <span>{MARKETPLACE_CONTENT.eyebrow}</span>
-            </p>
-
-            <h2
-              id={headingId}
-              className={cn("mt-4 font-heading font-semibold", fontHeading.className)}
-            >
-              <span className="block font-heading text-[2.1rem] leading-[1.04] font-semibold tracking-[-0.028em] text-foreground sm:text-[2.7rem] lg:text-[3.15rem]">
-                Un canal de venta
-              </span>
-              <span className="mt-0.5 block font-heading text-[2.1rem] leading-[1.06] font-semibold tracking-[-0.028em] text-accent sm:text-[2.7rem] lg:text-[3.15rem]">
-                para el aliado y sus comercios.
-              </span>
-            </h2>
-
-            <p className="mt-6 text-[17px] leading-[1.6] font-normal text-muted-foreground">
-              {MARKETPLACE_CONTENT.description}
-            </p>
-
-            {/* Clean hairline stage selector */}
-            <div
-              role="group"
-              aria-label="Etapas del marketplace"
-              className="mt-9 border-t border-border"
-            >
-              {MARKETPLACE_CONTENT.stages.map((stage, index) => {
-                const isSelected = index === selectedIndex;
-                return (
-                  <button
-                    key={stage.id}
-                    type="button"
-                    aria-pressed={isSelected}
-                    onClick={() => setSelectedIndex(index)}
-                    className={cn(
-                      "group relative flex w-full cursor-pointer items-center justify-between gap-4 border-b border-border py-4 pl-4 pr-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent",
-                      isSelected
-                        ? "bg-surface-card text-foreground"
-                        : "text-foreground/75 hover:bg-surface-card/60 hover:text-foreground"
-                    )}
-                  >
-                    <span
-                      aria-hidden="true"
-                      className={cn(
-                        "absolute inset-y-0 left-0 w-[3px] transition-colors",
-                        isSelected
-                          ? "bg-accent"
-                          : "bg-transparent group-hover:bg-mist"
-                      )}
-                    />
-                    <span className="flex items-center gap-3.5">
-                      <span
-                        className={cn(
-                          "text-[13px] font-normal tracking-[0.06em] tabular-nums",
-                          isSelected ? "text-accent" : "text-muted-foreground/75"
-                        )}
-                      >
-                        {stage.stepNumber}
-                      </span>
-                      <span className="text-[16px] font-semibold tracking-[-0.015em]">
-                        {stage.label}
-                      </span>
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className={cn(
-                        "h-1.5 w-1.5 rounded-full transition-colors",
-                        isSelected ? "bg-accent" : "bg-transparent"
-                      )}
-                    />
-                  </button>
-                );
-              })}
-            </div>
-
-            <p className="mt-6 border-l-2 border-mist pl-4 text-[13px] leading-[1.62] font-normal text-muted-foreground sm:text-[13.5px]">
-              <strong className="font-semibold text-foreground">
-                {MARKETPLACE_CONTENT.modalitiesTitle}
-              </strong>{" "}
-              {MARKETPLACE_CONTENT.modalitiesNote}
-            </p>
           </Reveal>
         </div>
       </Container>

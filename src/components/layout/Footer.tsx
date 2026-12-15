@@ -31,7 +31,7 @@ export function Footer({ items = NAV_ITEMS, className }: FooterProps) {
           >
             <Image
               src="/images/ubuntec-logo.png"
-              alt="Ubuntec"
+              alt="Logotipo institucional de Ubuntec"
               width={136}
               height={37}
               className="h-8 w-auto object-contain"

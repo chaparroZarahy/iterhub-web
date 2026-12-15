@@ -2,39 +2,68 @@ import type { Metadata, Viewport } from "next";
 import { siteConfig } from "@/config/site";
 import type { SeoMetadataInput } from "@/types";
 
+const defaultTitle = `${siteConfig.name} | ${siteConfig.tagline}`;
+const canonicalOrigin = `${siteConfig.url}/`;
+const ogImageUrl = `${siteConfig.url}/opengraph-image.png`;
+const ogImageAlt =
+  "Ubuntec — Inteligencia artificial, comercio digital y financiación conectados";
+
 export const baseViewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#002060",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#002060" },
+    { media: "(prefers-color-scheme: dark)", color: "#071638" },
+  ],
 };
 
 export const baseMetadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   applicationName: siteConfig.name,
   title: {
-    default: `${siteConfig.name} · ${siteConfig.tagline}`,
-    template: `%s · ${siteConfig.name}`,
+    default: defaultTitle,
+    template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
   keywords: siteConfig.keywords,
-  authors: [{ name: siteConfig.creator, url: siteConfig.url }],
+  authors: [{ name: siteConfig.creator, url: canonicalOrigin }],
   creator: siteConfig.creator,
   publisher: siteConfig.name,
+  category: "technology",
   alternates: {
-    canonical: "/",
+    canonical: canonicalOrigin,
+    languages: {
+      "es-CO": canonicalOrigin,
+    },
   },
   openGraph: {
     type: "website",
     locale: siteConfig.locale,
-    url: siteConfig.url,
+    url: canonicalOrigin,
     siteName: siteConfig.name,
-    title: `${siteConfig.name} · ${siteConfig.tagline}`,
+    title: defaultTitle,
     description: siteConfig.description,
+    images: [
+      {
+        url: ogImageUrl,
+        secureUrl: ogImageUrl,
+        width: 1200,
+        height: 630,
+        type: "image/png",
+        alt: ogImageAlt,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} · ${siteConfig.tagline}`,
+    title: defaultTitle,
     description: siteConfig.description,
+    images: [
+      {
+        url: ogImageUrl,
+        alt: ogImageAlt,
+      },
+    ],
   },
   robots: {
     index: true,
@@ -55,15 +84,19 @@ export function createMetadata({
   path = "/",
   noIndex = false,
 }: SeoMetadataInput = {}): Metadata {
-  const resolvedTitle = title ?? `${siteConfig.name} · ${siteConfig.tagline}`;
+  const resolvedTitle = title ?? defaultTitle;
   const resolvedDescription = description ?? siteConfig.description;
-  const canonicalUrl = path.startsWith("/") ? path : `/${path}`;
+  const normalizedPath = path.startsWith("/") ? path : `/${path}`;
+  const canonicalUrl = `${siteConfig.url}${normalizedPath}`;
 
   return {
     title,
     description: resolvedDescription,
     alternates: {
       canonical: canonicalUrl,
+      languages: {
+        "es-CO": canonicalUrl,
+      },
     },
     openGraph: {
       title: resolvedTitle,
@@ -72,11 +105,27 @@ export function createMetadata({
       siteName: siteConfig.name,
       locale: siteConfig.locale,
       type: "website",
+      images: [
+        {
+          url: ogImageUrl,
+          secureUrl: ogImageUrl,
+          width: 1200,
+          height: 630,
+          type: "image/png",
+          alt: ogImageAlt,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title: resolvedTitle,
       description: resolvedDescription,
+      images: [
+        {
+          url: ogImageUrl,
+          alt: ogImageAlt,
+        },
+      ],
     },
     ...(noIndex
       ? {

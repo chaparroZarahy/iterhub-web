@@ -41,25 +41,24 @@ export function Hero({ id = SECTION_IDS.inicio, className }: HeroProps) {
       )}
     >
       {/* Full-bleed editorial corporate photography + directional Ubuntec navy scrim */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 overflow-hidden select-none"
-      >
+      <div className="pointer-events-none absolute inset-0 overflow-hidden select-none">
         <Image
           src="/images/ubuntec-hero.jpg"
-          alt=""
+          alt="Entorno corporativo y tecnológico de Ubuntec: inteligencia artificial, comercio digital y ecosistemas conectados"
           fill
-          priority
+          preload
+          fetchPriority="high"
           sizes="100vw"
-          quality={90}
+          quality={85}
           className="scale-[1.03] object-cover object-[74%_center] blur-[3px] saturate-[0.72] contrast-[0.9] brightness-[0.92] md:object-[68%_center]"
         />
 
         {/* Mobile legibility wash */}
-        <div className="absolute inset-0 bg-navy/78 md:hidden" />
+        <div aria-hidden="true" className="absolute inset-0 bg-navy/78 md:hidden" />
 
         {/* Desktop editorial left-to-right scrim: deeper #071638 left -> subtle atmospheric right */}
         <div
+          aria-hidden="true"
           className="absolute inset-0 hidden md:block"
           style={{
             background:
@@ -69,6 +68,7 @@ export function Hero({ id = SECTION_IDS.inicio, className }: HeroProps) {
 
         {/* Top & bottom subtle framing */}
         <div
+          aria-hidden="true"
           className="absolute inset-0"
           style={{
             background:
@@ -183,6 +183,7 @@ export function Hero({ id = SECTION_IDS.inicio, className }: HeroProps) {
                 ) : null}
                 <a
                   href={`#${SECTION_IDS.modelos}`}
+                  aria-label={`Explorar modelo ${model} de Ubuntec`}
                   className="transition-colors hover:text-white"
                 >
                   {model}
@@ -193,6 +194,7 @@ export function Hero({ id = SECTION_IDS.inicio, className }: HeroProps) {
 
           <a
             href={`#${SECTION_IDS.modelos}`}
+            aria-label="Desliza para explorar los modelos de negocio de Ubuntec"
             className="group ml-auto inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.14em] text-white/80 transition-colors hover:text-accent-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             <span>Desliza para explorar</span>
