@@ -1,5 +1,6 @@
 export type SectionId =
   | "inicio"
+  | "nosotros"
   | "modelos"
   | "inteligencia-artificial"
   | "asistencias"

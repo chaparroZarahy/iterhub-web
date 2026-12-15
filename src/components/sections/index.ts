@@ -1,3 +1,4 @@
+export { AboutUs, type AboutUsProps } from "./AboutUs";
 export {
   ArtificialIntelligence,
   type ArtificialIntelligenceProps,

@@ -4,7 +4,9 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
   BadgeDollarSign,
+  Check,
   Headphones,
+  Loader2,
   PackageCheck,
   Pause,
   Play,
@@ -94,17 +96,21 @@ function StepIcon({ kind }: { kind: CircuitStepItem["iconKind"] }) {
   }
 }
 
+type DemoStatus = "idle" | "preparing" | "playing" | "paused" | "completed";
+
 export function EconomicCircuit({
   id = SECTION_IDS.circuito,
   className,
 }: EconomicCircuitProps) {
   const [stepIndex, setStepIndex] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(false);
+  const [demoStatus, setDemoStatus] = useState<DemoStatus>("idle");
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const headingId = `${id}-heading`;
 
   const currentStep = CIRCUIT_CONTENT.steps[stepIndex];
   const isLastStep = stepIndex === CIRCUIT_CONTENT.steps.length - 1;
+  const isActivePlayback =
+    demoStatus === "preparing" || demoStatus === "playing";
 
   const highlightedNodes = useMemo(() => {
     const nodes = new Set<CircuitNodeId>();
@@ -118,7 +124,7 @@ export function EconomicCircuit({
   useEffect(() => {
     function handleStartDemo() {
       setStepIndex(0);
-      setIsPlaying(true);
+      setDemoStatus("preparing");
     }
 
     window.addEventListener(CIRCUIT_DEMO_EVENT, handleStartDemo);
@@ -127,18 +133,28 @@ export function EconomicCircuit({
   }, []);
 
   useEffect(() => {
-    if (!isPlaying) return;
+    if (demoStatus !== "preparing") return;
+
+    const timer = window.setTimeout(() => {
+      setDemoStatus("playing");
+    }, 750);
+
+    return () => window.clearTimeout(timer);
+  }, [demoStatus]);
+
+  useEffect(() => {
+    if (demoStatus !== "playing") return;
 
     const timer = window.setTimeout(() => {
       if (stepIndex >= CIRCUIT_CONTENT.steps.length - 1) {
-        setIsPlaying(false);
+        setDemoStatus("completed");
         return;
       }
       setStepIndex((prev) => prev + 1);
     }, 5200);
 
     return () => window.clearTimeout(timer);
-  }, [isPlaying, stepIndex]);
+  }, [demoStatus, stepIndex]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -276,23 +292,57 @@ export function EconomicCircuit({
   }, [currentStep]);
 
   const handleNext = useCallback(() => {
-    setIsPlaying(false);
+    setDemoStatus((prev) =>
+      prev === "preparing" || prev === "playing"
+        ? "paused"
+        : prev === "completed"
+          ? "idle"
+          : prev
+    );
     setStepIndex((prev) => (prev + 1) % CIRCUIT_CONTENT.steps.length);
   }, []);
 
   const handleTogglePlay = useCallback(() => {
-    setIsPlaying((prev) => {
-      if (!prev && stepIndex === CIRCUIT_CONTENT.steps.length - 1) {
-        setStepIndex(0);
-      }
-      return !prev;
-    });
-  }, [stepIndex]);
+    if (demoStatus === "preparing" || demoStatus === "playing") {
+      setDemoStatus("paused");
+      return;
+    }
+    if (stepIndex === CIRCUIT_CONTENT.steps.length - 1) {
+      setStepIndex(0);
+    }
+    setDemoStatus("preparing");
+  }, [demoStatus, stepIndex]);
 
   function handleSelectStep(index: number) {
-    setIsPlaying(false);
+    setDemoStatus((prev) =>
+      prev === "preparing" || prev === "playing"
+        ? "paused"
+        : prev === "completed"
+          ? "idle"
+          : prev
+    );
     setStepIndex(index);
   }
+
+  const demoStatusLabel =
+    demoStatus === "preparing"
+      ? "Preparando demostración..."
+      : demoStatus === "playing"
+        ? "Demostración en curso"
+        : demoStatus === "paused"
+          ? "Demostración en pausa"
+          : demoStatus === "completed"
+            ? "Demostración finalizada"
+            : "Listo para reproducir";
+
+  const statusProgressPercent =
+    demoStatus === "idle"
+      ? 0
+      : demoStatus === "preparing"
+        ? 18
+        : demoStatus === "completed"
+          ? 100
+          : Math.round(((stepIndex + 1) / CIRCUIT_CONTENT.steps.length) * 100);
 
   return (
     <section
@@ -468,18 +518,92 @@ export function EconomicCircuit({
                 type="button"
                 variant="outlineLight"
                 size="sm"
-                aria-pressed={isPlaying}
+                aria-pressed={isActivePlayback}
                 onClick={handleTogglePlay}
                 leftIcon={
-                  isPlaying ? (
+                  isActivePlayback ? (
                     <Pause strokeWidth={1.85} className="h-3.5 w-3.5" />
                   ) : (
                     <Play strokeWidth={1.85} className="h-3.5 w-3.5" />
                   )
                 }
               >
-                {isPlaying ? "Pausar" : "Reproducir"}
+                {isActivePlayback ? "Pausar" : "Reproducir"}
               </Button>
+            </div>
+
+            {/* Subtle demo playback & loading status indicator */}
+            <div
+              role="status"
+              aria-live="polite"
+              data-demo-status={demoStatus}
+              className="mt-4 border-t border-border pt-3.5"
+            >
+              <div className="flex items-center justify-between gap-3">
+                <span className="inline-flex items-center gap-2 text-[12.5px] font-medium text-muted-foreground">
+                  {demoStatus === "preparing" ? (
+                    <Loader2
+                      aria-hidden="true"
+                      strokeWidth={2}
+                      className="h-3.5 w-3.5 animate-spin text-accent"
+                    />
+                  ) : demoStatus === "playing" ? (
+                    <span
+                      aria-hidden="true"
+                      className="relative flex h-2.5 w-2.5 items-center justify-center"
+                    >
+                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent/60" />
+                      <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
+                    </span>
+                  ) : demoStatus === "completed" ? (
+                    <Check
+                      aria-hidden="true"
+                      strokeWidth={2.2}
+                      className="h-3.5 w-3.5 text-accent"
+                    />
+                  ) : (
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        "inline-block h-2 w-2 rounded-full",
+                        demoStatus === "paused"
+                          ? "bg-foreground/45"
+                          : "bg-muted-foreground/35"
+                      )}
+                    />
+                  )}
+                  <span
+                    className={cn(
+                      demoStatus === "preparing" || demoStatus === "playing"
+                        ? "text-foreground"
+                        : "text-muted-foreground"
+                    )}
+                  >
+                    {demoStatusLabel}
+                  </span>
+                </span>
+
+                <span className="text-[12px] font-normal tabular-nums text-muted-foreground/80">
+                  0{stepIndex + 1} / 0{CIRCUIT_CONTENT.steps.length}
+                </span>
+              </div>
+
+              <div
+                aria-hidden="true"
+                className="mt-2.5 h-[2px] w-full overflow-hidden rounded-full bg-border"
+              >
+                <div
+                  className={cn(
+                    "h-full rounded-full transition-all duration-500 ease-out",
+                    demoStatus === "preparing"
+                      ? "animate-pulse bg-accent/80"
+                      : demoStatus === "playing" || demoStatus === "completed"
+                        ? "bg-accent"
+                        : "bg-foreground/35"
+                  )}
+                  style={{ width: `${statusProgressPercent}%` }}
+                />
+              </div>
             </div>
           </div>
         </div>

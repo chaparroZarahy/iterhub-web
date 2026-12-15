@@ -12,6 +12,7 @@ import type {
 
 export const SECTION_IDS = {
   inicio: "inicio",
+  nosotros: "nosotros",
   modelos: "modelos",
   ia: "inteligencia-artificial",
   asistencias: "asistencias",
@@ -75,6 +76,15 @@ export const HERO_CONTENT = {
     { id: "financiacion", label: "Financiación", position: "bottom" as const },
     { id: "asistencias", label: "Asistencias", position: "left" as const },
   ],
+} as const;
+
+export const ABOUT_US_CONTENT = {
+  eyebrow: "Nosotros",
+  titleLineOne: "Convertimos la innovación",
+  titleLineTwoPrefix: "en",
+  titleAccent: "resultados.",
+  description:
+    "Integramos inteligencia artificial, analítica de datos y ecosistemas digitales para crear soluciones inteligentes, conectar oportunidades, transformar negocios y acelerar el futuro de las organizaciones.",
 } as const;
 
 export const BUSINESS_MODELS_CONTENT = {

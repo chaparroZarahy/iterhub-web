@@ -10,7 +10,7 @@ import "./globals.css";
 export const metadata: Metadata = baseMetadata;
 export const viewport: Viewport = baseViewport;
 
-const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem("ubuntec-theme");if(t==="dark"){document.documentElement.classList.add("dark");document.documentElement.style.colorScheme="dark";}else{document.documentElement.classList.remove("dark");document.documentElement.style.colorScheme="light";}}catch(e){}})();`;
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem("ubuntec-theme");if(t!=="dark"&&t!=="light"){var h=new Date().getHours();t=(h>=6&&h<19)?"light":"dark";}if(t==="dark"){document.documentElement.classList.add("dark");document.documentElement.style.colorScheme="dark";}else{document.documentElement.classList.remove("dark");document.documentElement.style.colorScheme="light";}}catch(e){}})();`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

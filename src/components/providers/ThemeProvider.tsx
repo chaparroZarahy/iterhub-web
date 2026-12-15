@@ -22,6 +22,12 @@ interface ThemeContextValue {
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
+export function getTimeBasedTheme(date: Date = new Date()): ThemeMode {
+  const hour = date.getHours();
+  // Day Mode: 6:00 a.m. - 6:59 p.m. (6..18); Night Mode: 7:00 p.m. - 5:59 a.m.
+  return hour >= 6 && hour < 19 ? "light" : "dark";
+}
+
 function applyThemeToDocument(mode: ThemeMode) {
   const root = document.documentElement;
   if (mode === "dark") {
@@ -37,7 +43,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    let initial: ThemeMode = "light";
+    let initial: ThemeMode = getTimeBasedTheme();
     try {
       const saved = window.localStorage.getItem(STORAGE_KEY);
       if (saved === "dark" || saved === "light") {
